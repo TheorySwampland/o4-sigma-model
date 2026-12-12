@@ -1,0 +1,5 @@
+.aux/
+.lake/
+__pycache__/
+.DS_Store
+*.synctex.gz

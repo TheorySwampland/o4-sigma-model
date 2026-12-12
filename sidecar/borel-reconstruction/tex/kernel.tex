@@ -1,0 +1,98 @@
+\section{\bi{因子分解与轮廓方程}{Factorization and the contour equation}}\label{sec:kernel}
+
+\bi{为连接有限区间方程与微扰基，使用 BBV 第 3 节的 Wiener--Hopf 因子。将 Fourier 变量转为 $z=-i\omega$，取主支平方根，定义}
+{To relate the interval equation to the perturbative basis we use the Wiener--Hopf factors of BBV, Section 3. With the rotated Fourier variable $z=-i\omega$ and the principal square root, put}
+\begin{equation}\label{eq:g}
+    H(z)=\sqrt{2}\,\frac{\Gamma(1+z/2)}{\Gamma((1+z)/2)},\qquad
+    g(z)=\frac{H(z)}{\sqrt{z}}=G_+(iz),\qquad G_-(\omega)=G_+(-\omega).
+\end{equation}
+\bi{于是 $R(z)=H(-z)/H(z)$。函数 $g$ 在右半平面全纯且无零点。在闭右半平面内，当 $z\to0$ 时 $g(z)\sim\sqrt{2/\pi}\,z^{-1/2}$，当 $|z|\to\infty$ 时 $g(z)=1+O(|z|^{-1})$，后式来自一致 Stirling 公式 \cite[第 5.11 节]{DLMF}。}
+{Thus $R(z)=H(-z)/H(z)$. The function $g$ is holomorphic and nonvanishing in the right half-plane. In the closed right half-plane, $g(z)\sim\sqrt{2/\pi}\,z^{-1/2}$ as $z\to0$ and $g(z)=1+O(|z|^{-1})$ as $|z|\to\infty$, the latter by uniform Stirling asymptotics \cite[Section 5.11]{DLMF}.}
+
+\begin{lemma}\label{lem:gamma}
+\bi{对实 $\omega\ne0$ 和 $z=-i\omega$，有}
+{For real $\omega\ne0$ and $z=-i\omega$,}
+\begin{equation}\label{eq:factor}
+    \frac{1}{g(z)g(-z)}
+    =\tanh\frac{\pi|\omega|}{2}=1-m(\omega),\qquad
+    \frac{g(-z)}{g(z)}
+    =i\,\operatorname{sgn}(\operatorname{Im}z)R(z).
+\end{equation}
+\bi{有 $g(1)^2=\pi/2$，$a(z)=1+O(z^3)$。$R$ 在正实轴上的极点恰为 $2\ell$，均为简单极点，且}
+{We have $g(1)^2=\pi/2$ and $a(z)=1+O(z^3)$. The positive poles of $R$ are precisely the simple poles $2\ell$, with}
+\begin{equation}\label{eq:residue}
+    \operatorname*{Res}_{z=2\ell}R(z)=s_\ell
+    \quad(\ell\geq1),\qquad
+    R(1)=0,\qquad R'(1)=-1 .
+\end{equation}
+\bi{$R$ 在上半平面的任意闭子角上有界，在闭右半平面内半径为正奇数的半圆上也有一致界。}
+{The function $R$ is bounded in every closed angular subsector of the upper half-plane and uniformly on the right semicircles of positive odd integer radius.}
+\end{lemma}
+
+\begin{proof}
+\bi{将反射公式和递推公式用于 $H$，用到}
+{Apply the reflection and recurrence formulas to $H$, using}
+\begin{equation*}
+    |\Gamma(1+iy)|^2=\frac{\pi y}{\sinh(\pi y)},\qquad
+    |\Gamma(1/2+iy)|^2=\frac{\pi}{\cosh(\pi y)} .
+\end{equation*}
+\bi{取 $y=|\omega|/2$ 得 \eqref{eq:factor} 的第一式，第二式中的相位来自 $\sqrt{z}/\sqrt{-z}$。直接代入得 $g(1)=\sqrt{\pi/2}$。由倍角公式，$(\log H)'(0)=(\psi(1)-\psi(1/2))/2=\log2$，其中 $\psi=\Gamma'/\Gamma$。故 $\log a(z)=z\log4+\log H(-z)-\log H(z)$ 在零点附近是一次项为零的奇函数。}
+{Taking $y=|\omega|/2$ gives the first identity in \eqref{eq:factor}. The phase in the second comes from $\sqrt{z}/\sqrt{-z}$. Substitution gives $g(1)=\sqrt{\pi/2}$. The duplication formula yields $(\log H)'(0)=(\psi(1)-\psi(1/2))/2=\log2$, where $\psi=\Gamma'/\Gamma$. Thus $\log a(z)=z\log4+\log H(-z)-\log H(z)$ is odd near zero with vanishing linear term.}
+
+\bi{再次应用反射公式得}
+{Another use of reflection gives}
+\begin{equation}\label{eq:cot}
+    R(z)=\frac{2}{z}
+    \left[\frac{\Gamma((1+z)/2)}{\Gamma(z/2)}\right]^2
+    \cot\frac{\pi z}{2}.
+\end{equation}
+\bi{在 $2\ell$ 处取留数得 $2\Gamma(\ell+1/2)^2/(\pi\ell\Gamma(\ell)^2)=s_\ell$。在 $1$ 处，余切前的因子为 $2/\pi$，余切对 $z$ 的导数为 $-\pi/2$。在所述区域的无穷远处，余切前的因子由 Stirling 公式一致趋于 $1$。在上半平面闭子角内，余切趋于 $-i$。在奇数半径的半圆上，各点到 $2\mathbb{Z}$ 的距离至少为 $1$，故余切也有一致界。原点处用 \eqref{eq:ratio} 即可。}
+{At $2\ell$ the residue is $2\Gamma(\ell+1/2)^2/(\pi\ell\Gamma(\ell)^2)=s_\ell$. At $1$ the prefactor of the cotangent is $2/\pi$ and the derivative of the cotangent with respect to $z$ is $-\pi/2$. At infinity in the stated regions the prefactor tends uniformly to $1$ by Stirling's formula. In closed upper subsectors the cotangent tends to $-i$. The semicircles of odd radius stay at distance at least $1$ from $2\mathbb{Z}$, giving a uniform cotangent bound there too. At zero use \eqref{eq:ratio}.}
+\end{proof}
+
+\begin{lemma}\label{lem:phase}
+\bi{对每个 $t\geq0$，$R(it)$ 位于第四象限的闭单位圆弧上。特别地，}
+{For every $t\geq0$, $R(it)$ lies on the closed fourth-quadrant arc of the unit circle. In particular,}
+\begin{equation}\label{eq:quadrant}
+    |R(it)|=1,\qquad
+    \left|R(it)-\frac{1-i}{2}\right|\leq\frac{1}{\sqrt{2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{对 $t>0$，Euler 的 Gamma 极限公式给出}
+{For $t>0$, Euler's limit formula for the gamma function gives}
+\begin{equation*}
+    \frac{H(it)}{H(0)}
+    =\prod_{k=0}^\infty
+       \frac{1+it/(2k+1)}{1+it/(2k+2)} .
+\end{equation*}
+\bi{每一对因子的辐角差是 $\arctan(t/(2k+1))-\arctan(t/(2k+2))$。因此从零连续选取的辐角满足}
+{The difference of arguments in each pair is $\arctan(t/(2k+1))-\arctan(t/(2k+2))$. Hence the argument continued from zero satisfies}
+\begin{equation*}
+    0\leq\arg H(it)=\sum_{k=0}^\infty
+    \int_{2k+1}^{2k+2}\frac{t\,dx}{x^2+t^2}
+    \leq\frac{1}{2}\int_0^\infty\frac{t\,dx}{x^2+t^2}
+    =\frac{\pi}{4}.
+\end{equation*}
+\bi{不等式用到被积函数递减，每个长度为二的区间上后半段积分至多为全段的一半。由 $R(it)=\overline{H(it)}/H(it)$ 得所述圆弧。若 $R(it)=u-iw$，则 $u,w\geq0$ 且 $u+w\geq1$，故到 $(1-i)/2$ 的距离平方为 $3/2-u-w\leq 1/2$。$t=0$ 由连续性得到。}
+{The integrand decreases, so the second half of each interval of length two contributes at most half its integral. Since $R(it)=\overline{H(it)}/H(it)$, the arc assertion follows. Writing $R(it)=u-iw$ gives $u,w\geq0$ and $u+w\geq1$. The squared distance from $(1-i)/2$ is then $3/2-u-w\leq 1/2$. Continuity covers $t=0$.}
+\end{proof}
+
+\bi{固定 $0<\phi<\pi/2$，置 $\rho=e^{i\phi}$，射线 $C_\phi=\rho(0,\infty)$ 指向无穷远。函数空间用弧长测度，轮廓积分则含复微分 $dz=\rho\,dx$。考虑以下辅助方程与标量积分。}
+{Fix $0<\phi<\pi/2$ and put $\rho=e^{i\phi}$. Orient the ray $C_\phi=\rho(0,\infty)$ towards infinity. The function space uses arclength, while contour integrals carry the complex differential $dz=\rho\,dx$. Consider the auxiliary equation and scalar integral}
+\begin{equation}\label{eq:contour}
+    \begin{aligned}
+        (K_{B,\phi}h)(\kappa)&=\frac{1}{\pi}\int_{C_\phi}
+        \frac{e^{-2Bz}R(z)h(z)}{\kappa+z}\,dz,\\
+        (I+K_{B,\phi})P_\alpha(\kappa)&=\frac{1}{\alpha-\kappa},
+        \qquad P_\alpha\in L^2(C_\phi).
+    \end{aligned}
+\end{equation}
+\begin{equation}\label{eq:readout}
+    \mathsf{A}_{\alpha,\beta}(B)=\frac{1}{\alpha+\beta}
+        +\frac{1}{\pi}\int_{C_\phi}
+        \frac{e^{-2Bz}R(z)P_\alpha(z)}{\beta-z}\,dz .
+\end{equation}
+\bi{用 $\mathsf{A}$ 表示函数，用 $A$ 表示形式级数。由 $2B=v^{-1}-\log4$，取 $z=vy$ 得 $e^{-2Bz}R(z)=e^{-y}a(vy)$。这一恒等式说明 \eqref{eq:contour} 如何产生 \eqref{eq:formal} 中的权。还须证明求解、展开与 Borel 积分相容。}
+{The upright $\mathsf{A}$ denotes a function, while $A$ denotes a formal series. Since $2B=v^{-1}-\log4$, the substitution $z=vy$ gives $e^{-2Bz}R(z)=e^{-y}a(vy)$. This identity explains how \eqref{eq:contour} produces the weight in \eqref{eq:formal}. It remains to justify compatibility of solving the equation, taking its expansion and performing the Borel integral.}

@@ -1,0 +1,183 @@
+\section{\bi{上侧 Borel 求和}{Upper lateral Borel summation}}\label{sec:local}
+
+\bi{先在半轴上引入复尺度 $\lambda$。取 $\operatorname{Re}\lambda>0$ 使指数权衰减，取 $\operatorname{Im}(v\lambda)>0$ 使积分路径从上方绕过实轴上的极点。正实伸缩保持标量积分不变。将这一性质全纯延拓到复尺度，就能在同一个 $L^2$ 空间中比较各方向的积分。}
+{Introduce a complex scale $\lambda$ on the half-line. The condition $\operatorname{Re}\lambda>0$ ensures decay of the exponential weight, while $\operatorname{Im}(v\lambda)>0$ keeps the integration path above the real poles. Positive dilations preserve the scalar integral. Extending this invariance holomorphically in the scale lets us compare directions in a single $L^2$ space.}
+
+\subsection{\bi{加权方程}{The weighted equation}}
+
+\bi{在 $L^2(0,\infty)$ 上，记 $M_b$ 为乘以 $b$ 的算子，$C$ 为归一化的 Carleman 算子。对 $\operatorname{Re}\lambda>0$，令}
+{On $L^2(0,\infty)$ let $M_b$ denote multiplication by $b$ and let $C$ be the normalized Carleman operator. For $\operatorname{Re}\lambda>0$ put}
+\begin{equation*}
+    (Cf)(x)=\frac{1}{\pi}\int_0^\infty\frac{f(y)}{x+y}\,dy,
+    \qquad m_\lambda(x)=e^{-\lambda x/2},
+    \qquad T_0(\lambda)=M_{m_\lambda} C M_{m_\lambda}.
+\end{equation*}
+
+\begin{lemma}\label{loc:leading}
+\bi{在右半平面内，$I+T_0(\lambda)$ 有全纯的有界逆。方程 \eqref{eq:formal} 逐阶唯一确定实值的 $p_{\alpha,m}\in L^2(0,\infty)$，且 \eqref{eq:entry} 的各阶积分绝对收敛。}
+{The inverse of $I+T_0(\lambda)$ exists as a bounded operator and is holomorphic in the right half-plane. Equation \eqref{eq:formal} uniquely determines real $p_{\alpha,m}\in L^2(0,\infty)$ order by order, and all coefficient integrals in \eqref{eq:entry} converge absolutely.}
+\end{lemma}
+
+\begin{proof}
+\bi{用权 $x^{-1/2}$ 作 Schur 检验，因 $\int_0^\infty t^{-1/2}(1+t)^{-1}\,dt=\pi$，得 $\|C\|\leq 1$。由 $(x+y)^{-1}=\int_0^\infty e^{-u(x+y)}\,du$，先对紧支撑于开半轴的函数计算二次型，再由稠密性得 $C\geq 0$。故 $I+T_0(1)\geq I$。另一方面，}
+{Schur's test with weight $x^{-1/2}$ gives $\|C\|\leq 1$ since $\int_0^\infty t^{-1/2}(1+t)^{-1}\,dt=\pi$. Writing $(x+y)^{-1}=\int_0^\infty e^{-u(x+y)}\,du$ in the quadratic form, first on functions compactly supported in the open half-line and then by density, gives $C\geq 0$. Thus $I+T_0(1)\geq I$. Moreover,}
+\begin{equation*}
+    \|T_0(\lambda)-T_0(1)\|_{\mathrm{HS}}^2
+    =\frac{1}{\pi^2}\int_0^\infty
+    \frac{|e^{-\lambda t/2}-e^{-t/2}|^2}{t}\,dt<\infty.
+\end{equation*}
+\bi{故 $I+T_0(\lambda)$ 是指标为零的 Fredholm 算子。对 $f\ne 0$ 有 $\|T_0(\lambda)f\|_2\leq\|m_\lambda f\|_2<\|f\|_2$，这就给出可逆性。乘子 $m_\lambda$ 在 $L^\infty$ 中全纯，故逆全纯，在紧集上一致有界。}
+{It follows that $I+T_0(\lambda)$ is Fredholm of index zero. For $f\ne 0$ the inequality $\|T_0(\lambda)f\|_2\leq\|m_\lambda f\|_2<\|f\|_2$ gives invertibility. Holomorphy of $m_\lambda$ in $L^\infty$ implies that the inverse is holomorphic and uniformly bounded on compact sets.}
+
+\bi{在 \eqref{eq:formal} 中，未知的第 $m$ 阶系数前的算子正是 $I+T_0(1)$。其余各项只涉及低阶系数，乘子 $x^j m_1(x)$ 属于 $L^\infty\cap L^2$。于是递推在实 $L^2$ 中唯一可解，\eqref{eq:entry} 的矩积分由 Cauchy--Schwarz 不等式控制。}
+{The operator on the unknown coefficient of order $m$ in \eqref{eq:formal} is precisely $I+T_0(1)$. Only lower coefficients enter the other operator terms, and $x^j m_1(x)$ belongs to $L^\infty\cap L^2$. This gives a unique recursion in real $L^2$ and bounds the moments in \eqref{eq:entry} by Cauchy--Schwarz.}
+\end{proof}
+
+\bi{固定 $\alpha,\beta\in\mathcal{I}$。取 $0<\eta<\pi/4$，在主辐角下令}
+{Fix $\alpha,\beta\in\mathcal{I}$. For $0<\eta<\pi/4$ use principal arguments and set}
+\begin{equation}\label{loc:scale}
+    \begin{aligned}
+        J_\eta&=(-\pi/2+2\eta,\pi),\\
+        \Lambda_\eta(v)&=\left\{\lambda\in\mathbb{C}\,\middle|\,
+        \begin{gathered}
+            1/2<|\lambda|<2,\qquad |\arg\lambda|<\pi/2-\eta,\\
+            \eta<\arg v+\arg\lambda<\pi-\eta
+        \end{gathered}\right\}.
+    \end{aligned}
+\end{equation}
+\bi{当 $\arg v\in J_\eta$ 时，两个关于 $\arg\lambda$ 的开区间有交，故 $\Lambda_\eta(v)$ 非空且连通。在这个区域中考虑}
+{For $\arg v\in J_\eta$ the two open intervals for $\arg\lambda$ overlap, so $\Lambda_\eta(v)$ is nonempty and connected. In this region consider}
+\begin{equation}\label{loc:scaled}
+    \begin{gathered}
+        b(x)=m_\lambda(x)a(v\lambda x),\qquad D=I+M_{m_\lambda} C M_b,\\
+        g_\alpha(x)=\frac{m_\lambda(x)}{\alpha-v\lambda x},
+        \qquad h_\beta(x)=\frac{b(x)}{\beta-v\lambda x},\\
+        D f_\alpha=g_\alpha,\\
+        U_{\alpha,\beta}(v,\lambda)=\frac{1}{\alpha+\beta}
+        +\frac{v\lambda}{\pi}\int_0^\infty h_\beta(x)f_\alpha(x)\,dx.
+    \end{gathered}
+\end{equation}
+\bi{末行的配对是复双线性的。}
+{The pairing in the last line is complex bilinear.}
+
+\subsection{\bi{一致的 Gevrey 估计}{A uniform Gevrey estimate}}
+
+\begin{lemma}\label{loc:gevrey}
+\bi{存在 $r_\eta>0$，使得当 $\arg v\in J_\eta$、$0<|v|<r_\eta$、$\lambda\in\Lambda_\eta(v)$ 时，\eqref{loc:scaled} 在 $L^2$ 中唯一可解。其标量 $U_{\alpha,\beta}$ 与 $\lambda$ 无关，是 $v$ 的全纯函数。对某些常数 $K,L>0$ 和所有 $N\geq 0$，有}
+{There is an $r_\eta>0$ such that \eqref{loc:scaled} has a unique $L^2$ solution for $\arg v\in J_\eta$, $0<|v|<r_\eta$ and $\lambda\in\Lambda_\eta(v)$. The scalar $U_{\alpha,\beta}$ is independent of $\lambda$ and holomorphic in $v$. For some $K,L>0$ and all $N\geq 0$,}
+\begin{equation}\label{loc:factorial}
+    \left|U_{\alpha,\beta}(v,\lambda)-
+    \sum_{j=0}^{N-1}\bigl([v^j]A_{\alpha,\beta}\bigr)v^j\right|
+    \leq K L^N N! |v|^N .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{取 $q(z)$ 为 $a(z)$、$(\alpha-z)^{-1}$、$a(z)/(\beta-z)$ 中的任一个，记其 Taylor 系数为 $q_j$。在 $\eta\leq\arg z\leq\pi-\eta$ 上，$R$ 有界，两个分母都与零有正距离。因此对某些常数 $K,L,c>0$ 有}
+{Let $q(z)$ be any of $a(z)$, $(\alpha-z)^{-1}$ and $a(z)/(\beta-z)$, with Taylor coefficients $q_j$. On $\eta\leq\arg z\leq\pi-\eta$, the function $R$ is bounded and both denominators stay a positive distance from zero. Thus for suitable $K,L,c>0$,}
+\begin{equation*}
+    \left|q(z)-\sum_{j<N}q_j z^j\right|
+    \leq K L^N |z|^N e^{c|z|}.
+\end{equation*}
+\bi{事实上，取 $r>0$ 使 $q$ 在闭圆盘 $|z|\leq 2r$ 的邻域内全纯。在 $|z|\leq r$ 时用 Cauchy 估计控制 Taylor 级数的尾和。在 $|z|\geq r$ 时，用 $|q_j|\leq K(2r)^{-j}$ 和 $|z|^j\leq |z|^N r^{j-N}$ 控制有限和，再用 $|q(z)|\leq K e^{c|z|}$ 即可。}
+{Indeed, choose $r>0$ so that $q$ is holomorphic near the closed disk $|z|\leq 2r$. For $|z|\leq r$ sum the Taylor tail using Cauchy's estimate. For $|z|\geq r$ bound the finite sum by $|q_j|\leq K(2r)^{-j}$ and $|z|^j\leq |z|^N r^{j-N}$, and use $|q(z)|\leq K e^{c|z|}$.}
+
+\bi{由 \eqref{loc:scale}，$\operatorname{Re}\lambda\geq(\sin\eta)/2$。缩小 $r_\eta$ 可使 $|m_\lambda(x)|e^{c|v\lambda|x}\leq e^{-2\gamma x}$，其中 $\gamma>0$ 与参数无关。代入 $z=v\lambda x$，利用}
+{By \eqref{loc:scale}, $\operatorname{Re}\lambda\geq(\sin\eta)/2$. Choose $r_\eta$ small enough that $|m_\lambda(x)|e^{c|v\lambda|x}\leq e^{-2\gamma x}$ for a uniform $\gamma>0$. Substitute $z=v\lambda x$ and use}
+\begin{equation*}
+    x^N e^{-2\gamma x}\leq N!\,\gamma^{-N}e^{-\gamma x}.
+\end{equation*}
+\bi{于是 $b,g_\alpha,h_\beta$ 在 $L^\infty$ 和 $L^2$ 范数下都有 \eqref{loc:factorial} 型的余项界，$D$ 在算子范数下也有此界。展开系数由逐项代入得到。上述指数界也控制参数小圆周上的 Cauchy 积分，故这些函数在相应范数下对 $(v,\lambda)$ 联合全纯。由 $a(z)=1+O(z^3)$，有 $D=I+T_0(\lambda)+O(|v|^3)$。再缩小 $r_\eta$，由引理~\ref{loc:leading} 知 $D^{-1}$ 全纯且一致有界。}
+{This gives remainders of the form \eqref{loc:factorial} for $b,g_\alpha,h_\beta$ in both $L^\infty$ and $L^2$, and for $D$ in operator norm. Their coefficients are obtained by direct substitution. The exponential bound also controls the Cauchy integrals on small circles in the parameters, giving joint holomorphy in $(v,\lambda)$ in the respective norms. Since $a(z)=1+O(z^3)$, we have $D=I+T_0(\lambda)+O(|v|^3)$. Shrinking $r_\eta$ once more, Lemma~\ref{loc:leading} gives a holomorphic, uniformly bounded inverse $D^{-1}$.}
+
+\bi{为核对求解后的余项，暂略去 $\alpha$，以 $D_j,g_j$ 记展开系数，令 $E_N(X)=X-\sum_{j<N}X_jv^j$。按形式方程递推定义 $f_j$，则}
+{To estimate the remainder after solving, suppress $\alpha$, write $D_j,g_j$ for the expansion coefficients and set $E_N(X)=X-\sum_{j<N}X_jv^j$. Define $f_j$ recursively by the formal equation. Then}
+\begin{equation}\label{loc:residual}
+    \begin{aligned}
+        D_0 f_j&=g_j-\sum_{k=1}^j D_k f_{j-k},\\
+        D E_N(f)&=E_N(g)-\sum_{j<N} v^j E_{N-j}(D) f_j.
+    \end{aligned}
+\end{equation}
+\bi{对系数应用同一指数估计，有 $\|D_j\|+\|g_j\|_2\leq K L^j j!$。取 $M$ 为 $\|D_0^{-1}\|$ 的一致上界，选 $H>L$ 使 $MK\sum_{k\geq1}(L/H)^k\leq 1/2$。由 $k!(j-k)!\leq j!$，第一行归纳给出 $\|f_j\|_2\leq 2MK H^j j!$。第二行和 $D^{-1}$ 的一致界即给出 $\|E_N(f)\|_2\leq K' H^N N! |v|^N$。对任意连续双线性乘积，同样的估计应用于恒等式}
+{The same exponential estimate on the coefficients gives $\|D_j\|+\|g_j\|_2\leq K L^j j!$. Let $M$ bound $\|D_0^{-1}\|$ uniformly and choose $H>L$ with $MK\sum_{k\geq1}(L/H)^k\leq 1/2$. Since $k!(j-k)!\leq j!$, the first line gives $\|f_j\|_2\leq 2MK H^j j!$ by induction. The second line and the uniform bound on $D^{-1}$ now give $\|E_N(f)\|_2\leq K' H^N N! |v|^N$. For any continuous bilinear product the same estimate applies to the identity}
+\begin{equation*}
+    E_N(XY)=E_N(X)Y+\sum_{j<N}v^j X_j E_{N-j}(Y).
+\end{equation*}
+\bi{只需将指数底数取为严格大于两因子底数的常数。这既适用于 \eqref{loc:scaled} 中的配对，也适用于标量的有限乘积。}
+{It suffices to take a geometric constant strictly larger than those of both factors. This covers the pairing in \eqref{loc:scaled} as well as finite products of scalars.}
+
+\bi{最后，若 $s>0$ 且 $\lambda,s\lambda\in\Lambda_\eta(v)$，则作实变量代换 $x\mapsto sx$ 并用解的唯一性，得到}
+{Finally, if $s>0$ and $\lambda,s\lambda\in\Lambda_\eta(v)$, the real change of variable $x\mapsto sx$ and uniqueness give}
+\begin{equation}\label{loc:dilate}
+    f_\alpha(x,v,s\lambda)=f_\alpha(sx,v,\lambda),
+    \qquad U_{\alpha,\beta}(v,s\lambda)=U_{\alpha,\beta}(v,\lambda).
+\end{equation}
+\bi{第一式用到 $C$ 与实伸缩可交换。第二式中变量代换的雅可比因子恰与积分前的 $s$ 抵消。固定 $v$，由连通性及恒等定理，标量在整个 $\Lambda_\eta(v)$ 上为常数。局部固定一个可用的 $\lambda$ 即知它对 $v$ 全纯。}
+{The first identity uses commutation of $C$ with real dilations. In the second the Jacobian cancels the factor $s$ in front of the integral. For fixed $v$, connectedness and the identity theorem make the scalar constant throughout $\Lambda_\eta(v)$. Holding an admissible $\lambda$ fixed locally shows holomorphy in $v$.}
+
+\bi{形式系数也满足 \eqref{loc:dilate}，因为实伸缩与 \eqref{loc:residual} 第一行的递推相容。各阶系数只用到多项式乘以 $m_\lambda$ 和 $D_0^{-1}$，因此对整个右半平面内的 $\lambda$ 全纯。由恒等定理，标量系数等于 $\lambda=1$ 时的值，此时 $f_j=p_{\alpha,j}$，标量恰由 \eqref{eq:entry} 给出。这就证明了 \eqref{loc:factorial}。}
+{The formal coefficients satisfy \eqref{loc:dilate} as well, since real dilation respects the recursion in the first line of \eqref{loc:residual}. Their construction uses only polynomials times $m_\lambda$ and the inverse $D_0^{-1}$, so they are holomorphic in $\lambda$ throughout the right half-plane. The scalar coefficients therefore equal their values at $\lambda=1$, where $f_j=p_{\alpha,j}$ and the scalar is given exactly by \eqref{eq:entry}. This proves \eqref{loc:factorial}.}
+\end{proof}
+
+\subsection{\bi{切圆盘上的求和与轮廓方程}{Summation on a tangent disk and the contour equation}}
+
+\begin{lemma}\label{loc:sum}
+\bi{设 $F$ 是有限多个 $A_{\alpha,\beta}$ 的复多项式。对每个固定的 $0<d<\pi/2$，$F$ 的导数型 Borel 芽可沿辐角为 $d$ 的射线解析延拓，其 Laplace 积分对充分小的正 $v$ 绝对收敛。加回常数项后，各方向给出同一函数芽。对任一固定的 $0<\phi<\pi/2$，此芽等于将该多项式中的 $A_{\alpha,\beta}$ 换成 \eqref{eq:readout} 的 $\mathsf{A}_{\alpha,\beta}$ 所得的函数芽，其中 $2B=v^{-1}-\log 4$。特别地，此结论适用于每个 $F_n$。}
+{Let $F$ be a complex polynomial in finitely many entries $A_{\alpha,\beta}$. For each fixed $0<d<\pi/2$ the derivative Borel germ of $F$ continues analytically along the ray of argument $d$, and the Laplace integral converges absolutely for sufficiently small positive $v$. Restoring the constant term gives the same germ in every such direction. For any fixed $0<\phi<\pi/2$, this germ is obtained by substituting $\mathsf{A}_{\alpha,\beta}$ from \eqref{eq:readout} for $A_{\alpha,\beta}$ in the polynomial, with $2B=v^{-1}-\log 4$. In particular the result applies to every $F_n$.}
+\end{lemma}
+
+\begin{proof}
+\bi{写 $F=\sum_{j\geq 0}c_j v^j$，以 $U$ 记将 $A_{\alpha,\beta}$ 换成 $U_{\alpha,\beta}$ 后所得的全纯函数。取 $0<\eta<\min\{d/2,\phi,\pi/2-\phi\}$。此时 $[d-\pi/2,d+\pi/2]\subset J_\eta$，且当 $v>0$ 时，$\rho=e^{i\phi}\in\Lambda_\eta(v)$。把 $r_\eta$ 缩小为各项可用半径的最小值。引理~\ref{loc:gevrey} 及其证明中的乘积估计给出 $U$ 的一致一阶 Gevrey 展开 $F$。若 $q>1/r_\eta$ 充分大，则函数 $w\mapsto U(e^{id}w)$ 在切于原点的圆盘}
+{Write $F=\sum_{j\geq 0}c_j v^j$ and let $U$ be the holomorphic function obtained by substituting $U_{\alpha,\beta}$ for $A_{\alpha,\beta}$. Take $0<\eta<\min\{d/2,\phi,\pi/2-\phi\}$. Then $[d-\pi/2,d+\pi/2]\subset J_\eta$, and $\rho=e^{i\phi}\in\Lambda_\eta(v)$ for $v>0$. Take the minimum of the finitely many admissible radii as $r_\eta$. Lemma~\ref{loc:gevrey} and its product estimate give $U$ the uniform Gevrey-1 expansion $F$. For sufficiently large $q>1/r_\eta$, the function $w\mapsto U(e^{id}w)$ is holomorphic on the disk tangent to the origin}
+\begin{equation*}
+    \mathcal{D}_q=\{w\ne 0\mid\operatorname{Re}(1/w)>q\}
+    =\{w\mid |w-1/(2q)|<1/(2q)\}
+\end{equation*}
+\bi{内全纯，且其系数为 $c_j e^{ijd}$ 的展开在整个圆盘上满足同样的余项估计。由 Nevanlinna--Sokal 定理 \cite[第 261--262 页]{Sokal}，普通 Borel 芽}
+{and satisfies the same remainder bound throughout the disk with coefficients $c_j e^{ijd}$. By the Nevanlinna--Sokal theorem \cite[pp.~261--262]{Sokal}, the ordinary Borel germ}
+\begin{equation*}
+    H_d(s)=\sum_{j\geq 0}c_j e^{ijd}\frac{s^j}{j!}
+\end{equation*}
+\bi{延拓到 $[0,\infty)$ 的一个固定宽度的邻域，在稍窄的邻域内至多呈指数增长，且在 $\operatorname{Re}(1/w)$ 充分大时满足}
+{extends to a neighborhood of fixed width around $[0,\infty)$, has at most exponential growth in a slightly narrower neighborhood and satisfies, for $\operatorname{Re}(1/w)$ sufficiently large,}
+\begin{equation*}
+    U(e^{id}w)=\frac{1}{w}\int_0^\infty e^{-s/w}H_d(s)\,ds .
+\end{equation*}
+\bi{由 Cauchy 估计，$H_d'$ 在正半轴上也至多呈指数增长。令 $\widehat{F}(t)=e^{-id}H_d'(e^{-id}t)$，则在原点附近 $\widehat{F}(t)=\sum_{j\geq0}c_{j+1}t^j/j!$。取 $w=e^{-id}v$，此时 $\operatorname{Re}(1/w)=\cos(d)/v$。对充分小的正 $v$ 作分部积分，得到}
+{Cauchy's estimate gives at most exponential growth of $H_d'$ on the positive half-line as well. Put $\widehat{F}(t)=e^{-id}H_d'(e^{-id}t)$. Near the origin $\widehat{F}(t)=\sum_{j\geq0}c_{j+1}t^j/j!$. Take $w=e^{-id}v$, so that $\operatorname{Re}(1/w)=\cos(d)/v$. Integration by parts for sufficiently small positive $v$ gives}
+\begin{equation}\label{loc:laplace}
+    U(v)=c_0+\int_0^\infty
+    e^{-e^{id}s/v}\widehat{F}(e^{id}s)\,e^{id}\,ds .
+\end{equation}
+\bi{指数界保证无穷远端的边界项为零并给出绝对收敛。这里 $e^{id}$ 是积分路径的切向量。}
+{The exponential bounds give absolute convergence and a vanishing boundary term at infinity. The factor $e^{id}$ is the tangent vector of the integration path.}
+
+\bi{在正 $v$ 上总可取同一个 $\lambda=\rho$。此时 \eqref{loc:scaled} 不再含 $d$ 或 $\eta$，所以 \eqref{loc:laplace} 对任意两个方向都在相应初始区间的交上给出同一函数。允许区间的大小依赖于方向。}
+{For positive $v$ we can always use the same scale $\lambda=\rho$. Equation \eqref{loc:scaled} then contains neither $d$ nor $\eta$, so \eqref{loc:laplace} gives the same function for any two directions on the overlap of their initial intervals. The interval may depend on the direction.}
+
+\bi{为与轮廓方程比较，令 $P_\alpha(v\rho x)=f_\alpha(x,v,\rho)/m_\rho(x)$。直接将方程除以权函数，得到}
+{To compare with the contour equation, put $P_\alpha(v\rho x)=f_\alpha(x,v,\rho)/m_\rho(x)$. Dividing the equation by the weight gives}
+\begin{equation*}
+    P_\alpha(v\rho x)=\frac{1}{\alpha-v\rho x}-C(bf_\alpha)(x).
+\end{equation*}
+\bi{第一项属于 $L^2(0,\infty)$，第二项也属于该空间，因为 $b\in L^\infty$ 且 $C$ 有界。因此 $P_\alpha(\rho\,\cdot)$ 在未加权的 $L^2$ 中。由}
+{The first term belongs to $L^2(0,\infty)$, as does the second since $b\in L^\infty$ and $C$ is bounded. Thus $P_\alpha(\rho\,\cdot)$ belongs to unweighted $L^2$. The identities}
+\begin{equation*}
+    e^{-\rho y}a(v\rho y)=e^{-2Bv\rho y}R(v\rho y),
+    \qquad \kappa=v\rho y,\qquad d\kappa=v\rho\,dy
+\end{equation*}
+\bi{可知上式正是 \eqref{eq:contour}，而 \eqref{loc:scaled} 的标量正是 \eqref{eq:readout}。反过来，任一未加权的 $L^2$ 解经缩放并乘以 $m_\rho$ 后都满足加权方程，故解唯一。}
+{identify the preceding equation with \eqref{eq:contour} and the scalar in \eqref{loc:scaled} with \eqref{eq:readout}. Conversely any unweighted $L^2$ solution satisfies the weighted equation after rescaling and multiplication by $m_\rho$, which gives uniqueness.}
+\end{proof}
+
+\begin{remark}
+\bi{若直接比较两条射线，原点处的点态界 $O(|\kappa|^{-1/2})$ 本身不足以保证平方可积。对 $|\theta-\psi|<\pi$ 有}
+{When comparing two rays directly, the pointwise bound $O(|\kappa|^{-1/2})$ at the origin alone does not imply square integrability. For $|\theta-\psi|<\pi$ one has}
+\begin{equation*}
+    |e^{i\theta}x+e^{i\psi}y|\geq
+    \cos\bigl((\theta-\psi)/2\bigr)(x+y)
+    \qquad (x,y>0).
+\end{equation*}
+\bi{因此由同一个 Schur 检验，从一条射线到另一条射线、核为 $e^{i\psi}/[\pi(e^{i\theta}x+e^{i\psi}y)]$ 的积分算子在 $L^2$ 上的范数至多为 $\sec((\theta-\psi)/2)$。}
+{Hence the same Schur test bounds the $L^2$ norm of the integral operator from one ray to the other with kernel $e^{i\psi}/[\pi(e^{i\theta}x+e^{i\psi}y)]$ by $\sec((\theta-\psi)/2)$.}
+\end{remark}

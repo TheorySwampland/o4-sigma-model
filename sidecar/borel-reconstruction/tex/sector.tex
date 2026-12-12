@@ -1,0 +1,160 @@
+\section{\bi{按扇区求和}{Summation by sector}}\label{sec:sector}
+
+\bi{在 \eqref{eq:path} 中，路径的节点数 $r$ 与扇区编号 $n=\ell_1+\cdots+\ell_r$ 一般不同。逆算子的 Neumann 级数按 $r$ 展开。为按 $n$ 求和，本节用 $\lambda$ 表示一个独立的辅助变量。在节点 $\ell$ 的两侧各引入一个因子 $\lambda^{\ell}$，整条路径便带上权重 $\lambda^{2n}$。}
+{In \eqref{eq:path} the number of nodes $r$ generally differs from the sector index $n=\ell_1+\cdots+\ell_r$. The Neumann series for the inverse orders paths by $r$. To sum by $n$, we use $\lambda$ in this section as an independent auxiliary variable. Inserting a factor $\lambda^{\ell}$ on each side of every node $\ell$ gives the whole path weight $\lambda^{2n}$.}
+
+\bi{沿用第~\ref{sec:operator}~节的 $T_B$ 和 $p$，逐项定义}
+{With $T_B$ and $p$ as in Section~\ref{sec:operator}, define the weighted matrix and vector entrywise by}
+\begin{equation*}
+    (T_{B,\lambda})_{m\ell}=\lambda^{m+\ell}(T_B)_{m\ell},
+    \qquad
+    (p_{\lambda})_{\ell}=\lambda^{\ell}p_{\ell}
+    \qquad (m,\ell\geq 1).
+\end{equation*}
+\bi{当 $p_{\lambda}\in\ell^2$ 且 $I+iT_{B,\lambda}$ 在 $\ell^2$ 上有有界逆时，定义生成函数}
+{When $p_{\lambda}\in\ell^2$ and $I+iT_{B,\lambda}$ is boundedly invertible on $\ell^2$, define the generating function}
+\begin{equation}\label{secx:generator}
+    G_B(\lambda)
+    =2\mathsf{A}_{1,1}
+    +2i\,p_{\lambda}^{\mathsf{T}}(I+iT_{B,\lambda})^{-1}p_{\lambda}.
+\end{equation}
+\bi{这里采用复双线性配对 $u^{\mathsf{T}}w=\sum_{\ell\geq 1}u_{\ell}w_{\ell}$，其绝对值至多为 $\|u\|_2\|w\|_2$。}
+{The complex bilinear pairing $u^{\mathsf{T}}w=\sum_{\ell\geq 1}u_{\ell}w_{\ell}$ has absolute value at most $\|u\|_2\|w\|_2$.}
+
+\bi{用 \eqref{op:lower} 和 \eqref{op:strict} 中的常数定义}
+{Using the constants in \eqref{op:lower} and \eqref{op:strict}, set}
+\begin{equation}\label{secx:rate}
+    \eta=\frac{2}{5},\qquad
+    \rho_B=e^{\eta B},\qquad
+    \kappa_*=\left(\frac{\tau^4}{c_*}\right)^{1/5}<1.
+\end{equation}
+\bi{最后一个不等式来自 $\tau^4=1/4<c_*=1-1/\sqrt{2}$。}
+{The last inequality follows from $\tau^4=1/4<c_*=1-1/\sqrt{2}$.}
+
+\begin{lemma}\label{secx:convergence}
+\bi{对每个 $B>0$，$G_B$ 在闭圆盘 $|\lambda|\leq\rho_B$ 的邻域内全纯，且}
+{For every $B>0$, $G_B$ is holomorphic in a neighborhood of the closed disk $|\lambda|\leq\rho_B$ and}
+\begin{equation}\label{secx:series}
+    G_B(\lambda)
+    =\sum_{n=0}^{\infty}\lambda^{2n}\nu^{2n}
+    \mathcal{S}_{+}F_n(v(B))
+    \qquad (|\lambda|\leq\rho_B).
+\end{equation}
+\bi{存在与 $B$ 和 $n$ 无关的常数 $M<\infty$，使得}
+{There is a constant $M<\infty$ independent of $B$ and $n$ such that}
+\begin{equation}\label{secx:bound}
+    \nu^{2n}\bigl|\mathcal{S}_{+}F_n(v(B))\bigr|
+    \leq M e^{-4Bn/5}
+    \qquad (B>0,\ n\geq 0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{由 \eqref{op:matrix}、$s_{\ell}$ 的有界性及 $\|e_{2\ell}\|_2=1/(2\sqrt{\ell})$，有}
+{By \eqref{op:matrix}, boundedness of $s_{\ell}$ and $\|e_{2\ell}\|_2=1/(2\sqrt{\ell})$, we have}
+\begin{equation*}
+    |(T_B)_{m\ell}|\leq C\frac{e^{-2B(m+\ell)}}{\sqrt{m\ell}},
+    \qquad
+    |p_{\ell}|\leq C\frac{e^{-2B\ell}}{\sqrt{\ell}}.
+\end{equation*}
+\bi{故在 $|\lambda|<e^{2B}$ 内，有限截断分别按 Hilbert--Schmidt 范数和 $\ell^2$ 范数局部一致收敛到 $T_{B,\lambda}$ 和 $p_{\lambda}$。二者都关于 $\lambda$ 全纯。}
+{Thus on $|\lambda|<e^{2B}$ the finite truncations converge locally uniformly to $T_{B,\lambda}$ in Hilbert--Schmidt norm and to $p_{\lambda}$ in $\ell^2$ norm. Both limits are holomorphic in $\lambda$.}
+
+\bi{写 $\lambda=u e^{i\theta}$，其中 $0<u<e^{2B}$，令 $B'=B-\frac{1}{2}\log u>0$，$E_{\theta}=\operatorname{diag}(e^{i\ell\theta})_{\ell\geq 1}$。由逐项定义和 \eqref{op:matrix} 可得}
+{Write $\lambda=u e^{i\theta}$ with $0<u<e^{2B}$, and put $B'=B-\frac{1}{2}\log u>0$ and $E_{\theta}=\operatorname{diag}(e^{i\ell\theta})_{\ell\geq 1}$. The entrywise definitions and \eqref{op:matrix} give}
+\begin{equation}\label{secx:weights}
+\begin{aligned}
+    T_{B,\lambda}
+    &= E_{\theta} V_{B'}^*\mathcal{R}_B V_{B'} E_{\theta},\\
+    p_{\lambda}
+    &= E_{\theta}\left[
+    \left(\frac{\sqrt{s_{\ell}}\,e^{-2B'\ell}}{1-2\ell}\right)_{\ell\geq 1}
+    -V_{B'}^*\mathcal{R}_B g_1\right].
+\end{aligned}
+\end{equation}
+\bi{矩阵两侧的相位因子相同，且 $\mathcal{R}_B$ 与 $g_1$ 的参数仍为 $B$。为估计方括号内的第一项，置 $s_0=0$。由 \eqref{eq:path} 直接相除以及中心二项式系数的 Stirling 渐近式，}
+{The phase factors on both sides of the matrix are the same, and $\mathcal{R}_B$ and $g_1$ retain the original parameter $B$. To estimate the first term in brackets, put $s_0=0$. Taking ratios in \eqref{eq:path} and using Stirling asymptotics for the central binomial coefficient gives}
+\begin{equation*}
+    \frac{s_\ell}{(2\ell-1)^2}=s_\ell-s_{\ell-1},\qquad
+    \sum_{\ell\geq1}\frac{s_\ell}{(2\ell-1)^2}
+    =\lim_{\ell\to\infty}s_\ell=\frac{2}{\pi}.
+\end{equation*}
+\bi{故在整个圆盘上，由 $\|V_{B'}\|\leq1$、$\|\mathcal{R}_B\|\leq c_*^{-1}$ 及 $\|g_1\|_2\leq1$ 得 $\|p_\lambda\|_2\leq P=\sqrt{2/\pi}+c_*^{-1}$。}
+{Thus $\|V_{B'}\|\leq1$, $\|\mathcal{R}_B\|\leq c_*^{-1}$ and $\|g_1\|_2\leq1$ yield $\|p_\lambda\|_2\leq P=\sqrt{2/\pi}+c_*^{-1}$ throughout the disk.}
+
+\bi{由 \eqref{secx:weights} 还得到 $\|T_{B,\lambda}\|\leq c_*^{-1}$。在 $|\lambda|\leq 1$ 上，对角算子 $S_{\lambda}=\operatorname{diag}(\lambda^{\ell})_{\ell\geq 1}$ 的范数不超过 $1$，故 $\|T_{B,\lambda}\|=\|S_{\lambda}T_B S_{\lambda}\|\leq\tau$。为将严格界延伸到单位圆外，任取单位向量 $x,y\in\ell^2$，对全纯函数 $\lambda\mapsto\langle x,T_{B,\lambda}y\rangle$ 在半径 $1,\rho_B,a$ 上应用 Hadamard 三圆定理，其中 $\rho_B<a<e^{2B}$。取 $x,y$ 的上确界，得到}
+{Equation~\eqref{secx:weights} also gives $\|T_{B,\lambda}\|\leq c_*^{-1}$. On $|\lambda|\leq 1$ the diagonal operator $S_{\lambda}=\operatorname{diag}(\lambda^{\ell})_{\ell\geq 1}$ has norm at most $1$, so $\|T_{B,\lambda}\|=\|S_{\lambda}T_B S_{\lambda}\|\leq\tau$. To extend the strict bound beyond the unit circle, apply Hadamard's three-circles theorem to the holomorphic function $\lambda\mapsto\langle x,T_{B,\lambda}y\rangle$ for unit vectors $x,y\in\ell^2$ at radii $1,\rho_B,a$ with $\rho_B<a<e^{2B}$. Taking the supremum over $x,y$ gives}
+\begin{equation*}
+    \sup_{|\lambda|\leq\rho_B}\|T_{B,\lambda}\|
+    \leq \tau^{1-t}c_*^{-t},
+    \qquad t=\frac{\log\rho_B}{\log a}.
+\end{equation*}
+\bi{令 $a\uparrow e^{2B}$，则 $t\to\eta/2=1/5$，从而}
+{Letting $a\uparrow e^{2B}$ gives $t\to\eta/2=1/5$ and hence}
+\begin{equation}\label{secx:disk}
+    \sup_{|\lambda|\leq\rho_B}\|T_{B,\lambda}\|
+    \leq \tau^{4/5}c_*^{-1/5}=\kappa_*<1 .
+\end{equation}
+\bi{故 \eqref{secx:generator} 在这个闭圆盘的邻域内全纯，逆算子的 Neumann 级数在闭圆盘上一致收敛。}
+{It follows that \eqref{secx:generator} is holomorphic on a neighborhood of this closed disk and the Neumann series for the inverse converges uniformly on the disk.}
+
+\bi{为识别系数，令 $\Pi_N$ 为到前 $N$ 个坐标的正交投影。在 \eqref{secx:generator} 中以 $\Pi_N p_{\lambda}$ 和 $\Pi_N T_{B,\lambda}\Pi_N$ 分别替换 $p_{\lambda}$ 和 $T_{B,\lambda}$，所得函数记为 $G_{B,N}$。由 \eqref{secx:disk}，截断前后的逆算子范数均不超过 $(1-\kappa_*)^{-1}$。由预解式恒等式和上述范数收敛，$G_{B,N}$ 在 $|\lambda|\leq\rho_B$ 上一致收敛到 $G_B$。Cauchy 积分公式因而允许逐个 Taylor 系数取极限。}
+{To identify the coefficients, let $\Pi_N$ be the orthogonal projection onto the first $N$ coordinates. Denote by $G_{B,N}$ the function in \eqref{secx:generator} with $p_{\lambda}$ and $T_{B,\lambda}$ replaced by $\Pi_N p_{\lambda}$ and $\Pi_N T_{B,\lambda}\Pi_N$. By \eqref{secx:disk} both inverses have norm at most $(1-\kappa_*)^{-1}$. The resolvent identity and the norm convergence above give uniform convergence of $G_{B,N}$ to $G_B$ on $|\lambda|\leq\rho_B$. Cauchy's integral formula thus gives convergence of every Taylor coefficient.}
+
+\bi{在截断后的 Neumann 级数中，将含 $r-1$ 个矩阵因子的项从右向左展开。对 $1\leq\ell_j\leq N$，令 $n=\sum_{j=1}^{r}\ell_j$。由 \eqref{op:matrix} 和基的对称性，路径 $(\ell_1,\ldots,\ell_r)$ 的贡献为}
+{In the truncated Neumann series, expand the term with $r-1$ matrix factors from right to left. For $1\leq\ell_j\leq N$ put $n=\sum_{j=1}^{r}\ell_j$. By \eqref{op:matrix} and symmetry of the basis, the contribution of the path $(\ell_1,\ldots,\ell_r)$ is}
+\begin{equation*}
+\begin{aligned}
+    &2i(-i)^{r-1}(p_{\lambda})_{\ell_r}
+    \left(\prod_{j=1}^{r-1}(T_{B,\lambda})_{\ell_{j+1},\ell_j}\right)
+    (p_{\lambda})_{\ell_1}\\
+    &\quad=2\lambda^{2n}\nu^{2n}
+    \left(\prod_{j=1}^{r}i s_{\ell_j}\right)
+    \mathsf{A}_{1,-2\ell_1}
+    \left(\prod_{j=1}^{r-1}\mathsf{A}_{-2\ell_j,-2\ell_{j+1}}\right)
+    \mathsf{A}_{-2\ell_r,1}.
+\end{aligned}
+\end{equation*}
+\bi{每条内部边贡献一个负号，故 $i(-i)^{r-1}(-1)^{r-1}=i^r$。每个节点贡献 $(\lambda^{\ell}r_{\ell})^2=\lambda^{2\ell}\nu^{2\ell}s_{\ell}$，在 $r=1$ 时这两个因子都来自端点向量。}
+{Each internal edge contributes a minus sign, giving $i(-i)^{r-1}(-1)^{r-1}=i^r$. Each node contributes $(\lambda^{\ell}r_{\ell})^2=\lambda^{2\ell}\nu^{2\ell}s_{\ell}$. For $r=1$ both factors come from the endpoint vectors.}
+
+\bi{由于 $\ell_j\geq 1$，次数 $2n>0$ 只涉及 $r\leq n$ 且 $\ell_j\leq n$ 的路径。因此一旦 $N\geq n$，该系数就已包含 $n$ 的全部正整数有序分拆，每种恰好一次。常数项为 $2\mathsf{A}_{1,1}$，所有奇次项均为零。由第~\ref{sec:local}~节的有限乘法性质和第~\ref{sec:operator}~节的解析延拓，这些有限和恰为 \eqref{eq:path} 各扇区的上侧和乘以 $\nu^{2n}$。这就证明了 \eqref{secx:series}。}
+{Since $\ell_j\geq 1$, only paths with $r\leq n$ and $\ell_j\leq n$ contribute to degree $2n>0$. As soon as $N\geq n$, the coefficient therefore includes every ordered composition of $n$ into positive integers exactly once. The constant term is $2\mathsf{A}_{1,1}$ and all odd coefficients vanish. Multiplicativity for finite products from Section~\ref{sec:local} and analytic continuation from Section~\ref{sec:operator} identify the finite sums with the upper lateral sums of the sectors in \eqref{eq:path}, weighted by $\nu^{2n}$. This proves \eqref{secx:series}.}
+
+\bi{在 $|\lambda|=\rho_B$ 上，由 \eqref{op:direct} 和 \eqref{secx:generator} 得到一致界}
+{On $|\lambda|=\rho_B$, equations \eqref{op:direct} and \eqref{secx:generator} give the uniform bound}
+\begin{equation}\label{secx:constant}
+    |G_B(\lambda)|
+    \leq 2(1+c_*^{-1})+\frac{2P^2}{1-\kappa_*}=:M<\infty.
+\end{equation}
+\bi{由 $\rho_B^{-2n}=e^{-4Bn/5}$，Cauchy 系数估计即给出 \eqref{secx:bound}。在同一圆周上应用 Parseval 等式，还得到}
+{Since $\rho_B^{-2n}=e^{-4Bn/5}$, Cauchy's coefficient estimate gives \eqref{secx:bound}. Parseval's identity on the same circle also yields}
+\begin{equation}\label{secx:parseval}
+    \sum_{n=0}^{\infty}e^{8Bn/5}\nu^{4n}\bigl|\mathcal{S}_{+}F_n(v(B))\bigr|^2
+    =\frac{1}{2\pi}\int_0^{2\pi}
+    \bigl|G_B(\rho_B e^{i\theta})\bigr|^2\,d\theta
+    \leq M^2 .
+\end{equation}
+\end{proof}
+
+\bi{将 \eqref{secx:series} 在 $\lambda=1$ 处求值，再用 Cauchy--Schwarz 不等式将 \eqref{secx:parseval} 中的加权系数与序列 $(e^{-4Bn/5})_{n>N}$ 配对，得到}
+{Evaluating \eqref{secx:series} at $\lambda=1$ and applying Cauchy--Schwarz to the weighted coefficients in \eqref{secx:parseval} paired with $(e^{-4Bn/5})_{n>N}$ gives}
+\begin{gather}
+    G_B(1)=\sum_{n=0}^{\infty}\nu^{2n}\mathcal{S}_{+}F_n(v(B)),\label{secx:sum}\\
+    \sum_{n>N}\nu^{2n}\bigl|\mathcal{S}_{+}F_n(v(B))\bigr|
+    \leq \frac{M e^{-4B(N+1)/5}}{\sqrt{1-e^{-8B/5}}}
+    \qquad (N\geq 0).\label{secx:tail}
+\end{gather}
+\bi{这里先对每个扇区内的有限条路径求和，再取绝对值。对任意紧区间 $J\subset(0,\infty)$，用 $\min J$ 替换 \eqref{secx:bound} 右端的 $B$，便得}
+{The absolute value is taken after summing the finitely many paths in each sector. For any compact interval $J\subset(0,\infty)$, replacing $B$ by $\min J$ on the right of \eqref{secx:bound} gives}
+\begin{equation*}
+    \sum_{n=0}^{\infty}\sup_{B\in J}\nu^{2n}
+    \bigl|\mathcal{S}_{+}F_n(v(B))\bigr|<\infty.
+\end{equation*}
+\bi{更一般地，若将 \eqref{secx:rate} 中的 $\eta$ 换为 $\eta'$，三圆定理给出的界为 $\tau^{1-\eta'/2}c_*^{-\eta'/2}$。因此只要}
+{More generally, replacing $\eta$ in \eqref{secx:rate} by $\eta'$ gives the bound $\tau^{1-\eta'/2}c_*^{-\eta'/2}$ from the three-circles theorem. Thus whenever}
+\begin{equation*}
+    0<\eta'<\frac{2\log(1/\tau)}{\log(1/(\tau c_*))},
+\end{equation*}
+\bi{该界仍严格小于 $1$。将 \eqref{secx:bound}、\eqref{secx:parseval} 和 \eqref{secx:tail} 中的指数常数 $4/5$ 和 $8/5$ 分别换为 $2\eta'$ 和 $4\eta'$，并相应调整 $M$，结论仍成立。当 $B\downarrow 0$ 时，圆盘半径趋于 $1$，上述估计不涉及端点 $B=0$。}
+{this bound is still strictly less than $1$. Equations \eqref{secx:bound}, \eqref{secx:parseval} and \eqref{secx:tail} then hold with $2\eta'$ and $4\eta'$ in place of the rates $4/5$ and $8/5$, respectively, and a corresponding change in $M$. The disk radius tends to $1$ as $B\downarrow 0$. These estimates leave the endpoint $B=0$ open.}

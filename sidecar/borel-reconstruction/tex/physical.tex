@@ -1,0 +1,188 @@
+\section{\bi{从 Bethe 方程到能量恒等式}{From the Bethe equation to the energy identity}}\label{sec:physical}
+
+\bi{现在从引理~\ref{lem:bethe} 中的解重新出发。我们沿用 BBV 第 3 节的外源分解，始终把源和观测量的标号都固定为 $1$。两次投影只改变一个有理因子。这个差别恰好决定在重合点 $z=1$ 是否留下一个留数。}
+{We now start afresh from the solution in Lemma~\ref{lem:bethe}. We use the exterior source decomposition of BBV, Section 3, keeping both the source and observable labels fixed at $1$. The two projections differ by a single rational factor. That difference determines whether a residue survives at the coincident point $z=1$.}
+
+\subsection{\bi{外源与零频消去}{The exterior source and cancellation at zero frequency}}
+
+\bi{将 $\chi=\chi_B$ 零延拓，记 $f^\vee(x)=f(-x)$。取}
+{Extend $\chi=\chi_B$ by zero and write $f^\vee(x)=f(-x)$. Put}
+\begin{equation*}
+    j(x)=\tfrac{1}{2} e^x\mathbf{1}_{\{x\leq B\}},\qquad
+    E_{\mathrm{ext}}(x)=\mathbf{1}_{\{x>B\}}
+    \left[-(K*\chi)(x)-\tfrac{1}{2} e^{-x}\right] .
+\end{equation*}
+\bi{由偶性和 \eqref{eq:bethe}，区间内外分别代入可得全直线上的 $L^1$ 等式}
+{By evenness and \eqref{eq:bethe}, substitution inside and outside the interval gives the following $L^1$ identity on the line.}
+\begin{equation}\label{eq:whole}
+    \chi-K*\chi=j+j^\vee+E_{\mathrm{ext}}+E_{\mathrm{ext}}^\vee .
+\end{equation}
+\bi{因 $\int K=1$，左端的积分为零，而 $\int j=e^B/2$。故 $\int E_{\mathrm{ext}}=-e^B/2$。定义右半平面上的函数}
+{Since $\int K=1$, the left side integrates to zero, whereas $\int j=e^B/2$. Thus $\int E_{\mathrm{ext}}=-e^B/2$. Define on the right half-plane}
+\begin{equation}\label{eq:QY}
+    \begin{aligned}
+        F_{\mathrm{ext}}(z)&=2e^{-B}\int_0^\infty e^{-zt} E_{\mathrm{ext}}(B+t)\,dt,\\
+        Q(z)&=\frac{g(z)}{g(1)}\left(F_{\mathrm{ext}}(z)+\frac{1}{1-z}\right),\\
+        Y(z)&=\frac{2e^{-B}}{g(z)g(1)}
+             \int_{-B}^{B}e^{-z(x+B)}\chi(x)\,dx .
+    \end{aligned}
+\end{equation}
+\bi{这里 $Q$ 使用未缩放的变量，对应 BBV 的 $X_1(iz)$。外源仍由 $\chi$ 决定。由上式及偶性得}
+{Here $Q$ uses the unscaled variable and corresponds to $X_1(iz)$ of BBV. The exterior source is still determined by $\chi$. The preceding identities and evenness give}
+\begin{equation}\label{eq:normal}
+    F_{\mathrm{ext}}(0)=-1,\qquad
+    Y(1)=\frac{2 e^{-2B}}{g(1)^2}\int_{-B}^B\chi(x)\cosh x\,dx
+    =\frac{\widehat{E}(B)}{2}.
+\end{equation}
+
+\begin{lemma}\label{lem:edge}
+\bi{在闭右半平面内，一致地有}
+{Uniformly in the closed right half-plane,}
+\begin{equation}\label{eq:edge}
+    \begin{aligned}
+        Q(z)&=O_B\bigl(|z|^{1/2}\log(e/|z|)\bigr),&
+        Y(z)&=O_B(|z|^{1/2}) &&(z\to0),\\
+        |Q(z)|+|Y(z)|&=O_B(|z|^{-1}) &&&(|z|\to\infty).
+    \end{aligned}
+\end{equation}
+\bi{函数 $Y$ 在右半平面全纯，$Q$ 在其中只有极点 $1$，主部为 $(1-z)^{-1}$。两者都连续延拓到虚轴。}
+{The function $Y$ is holomorphic in the right half-plane. The only pole of $Q$ there is at $1$, with principal part $(1-z)^{-1}$. Both functions extend continuously to the imaginary axis.}
+\end{lemma}
+
+\begin{proof}
+\bi{由引理~\ref{lem:bethe} 及 $\chi$ 的紧支撑性，$t>0$ 时 $E_{\mathrm{ext}}(B+t)$ 及其一阶导数均为 $O_B((1+t)^{-2})$，且在原点有右极限。利用 $|e^{-zt}-1|\leq\min\{2,|z|t\}$，对 $0<|z|<1$ 有}
+{By Lemma~\ref{lem:bethe} and compact support of $\chi$, the function $E_{\mathrm{ext}}(B+t)$ and its first derivative for $t>0$ are both $O_B((1+t)^{-2})$ and have right limits at zero. Using $|e^{-zt}-1|\leq\min\{2,|z|t\}$, we get for $0<|z|<1$}
+\begin{equation*}
+    |F_{\mathrm{ext}}(z)+1|\leq C_B
+    \left(|z|\int_0^{1/|z|}\frac{t\,dt}{(1+t)^2}
+           +\int_{1/|z|}^\infty\frac{2\,dt}{(1+t)^2}\right)
+    =O_B\bigl(|z|\log(e/|z|)\bigr).
+\end{equation*}
+\bi{这样在乘上 $g(z)$ 之前，\eqref{eq:QY} 括号内的常数项已消去。由 $g$ 的零点附近渐近式得 \eqref{eq:edge} 第一行。对 \eqref{eq:QY} 的两个积分各作一次分部积分，端点值有限且导数可积，在 $\operatorname{Re}z\geq0$ 上得到一致的 $O_B(|z|^{-1})$ 界。再用 $g(z)\to1$ 即得第二行。半平面内部的全纯性来自局部一致的指数衰减，边界连续性来自控制收敛和零频估计。在 $z=1$ 处用 $g(z)/g(1)=1+O(z-1)$ 即得主部。}
+{Thus the constant term in the parentheses of \eqref{eq:QY} cancels before multiplication by $g(z)$. The behavior of $g$ near zero gives the first line of \eqref{eq:edge}. Integrate each integral in \eqref{eq:QY} by parts once. Finite endpoint values and integrable derivatives give $O_B(|z|^{-1})$ uniformly for $\operatorname{Re}z\geq0$. Since $g(z)\to1$, the second line follows. Locally uniform exponential damping gives holomorphy in the interior, while dominated convergence and the zero-frequency estimate give boundary continuity. At $z=1$ use $g(z)/g(1)=1+O(z-1)$ to read off the principal part.}
+\end{proof}
+
+\subsection{\bi{虚轴上的两次投影}{Two projections on the imaginary axis}}
+
+\bi{在 $z=-i\omega\ne0$ 上，$j+E_{\mathrm{ext}}$ 的 Fourier 变换为}
+{On $z=-i\omega\ne0$ the Fourier transform of $j+E_{\mathrm{ext}}$ is}
+\begin{equation*}
+    \frac{e^{B-Bz}}{2}
+    \left(\frac{1}{1-z}+F_{\mathrm{ext}}(z)\right).
+\end{equation*}
+\bi{反射项将 $z$ 换成 $-z$。把 \eqref{eq:whole} 的 Fourier 变换乘以 $2e^{-B-Bz}g(-z)/g(1)$，用 \eqref{eq:factor} 得}
+{Reflection replaces $z$ by $-z$. Multiply the Fourier transform of \eqref{eq:whole} by $2e^{-B-Bz}g(-z)/g(1)$ and apply \eqref{eq:factor} to obtain}
+\begin{equation}\label{eq:boundary}
+    Y(z)=Q(-z)+D(z),\qquad D(z)=e^{-2Bz}\frac{g(-z)}{g(z)}Q(z).
+\end{equation}
+\bi{这里只在非零频率使用了因子分解。记}
+{Only nonzero frequencies entered the factorization. Write}
+\begin{equation*}
+    U(z)=\frac{1}{1-z}-Q(z),\qquad
+    Z(z)=Y(z)-\frac{1}{1+z}.
+\end{equation*}
+\bi{由引理~\ref{lem:edge}，$U,Z$ 在右半平面全纯，在边界连续，且在无穷远一致为 $O_B(|z|^{-1})$。$U$ 在 $1$ 处取可去延拓值。于是虚轴上的等式为 $D(z)=Z(z)+U(-z)$。}
+{By Lemma~\ref{lem:edge}, $U,Z$ are holomorphic in the right half-plane, continuous up to the boundary and uniformly $O_B(|z|^{-1})$ at infinity. We take the removable value of $U$ at $1$. The identity on the imaginary axis is now $D(z)=Z(z)+U(-z)$.}
+
+\begin{lemma}\label{lem:projection}
+\bi{对 $\operatorname{Re}\kappa>0$ 置 $h_\kappa(z)=1/(\kappa+z)$，另置 $h_{\mathrm{E}}(z)=1/(1-z)$。定义}
+{For $\operatorname{Re}\kappa>0$ put $h_\kappa(z)=1/(\kappa+z)$ and set $h_{\mathrm{E}}(z)=1/(1-z)$. Define}
+\begin{equation*}
+    I[h]=\frac{1}{2\pi i}\int_{-i\infty}^{i\infty} D(z)h(z)\,dz
+\end{equation*}
+\bi{则两个测试函数对应的积分都绝对收敛，且}
+{for these two test functions. Both integrals converge absolutely, and}
+\begin{equation}\label{eq:project}
+    I[h_\kappa]=U(\kappa),\qquad
+    I[h_{\mathrm{E}}]=Z(1)=\frac{\widehat{E}(B)-1}{2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{将 $D$ 拆为上面的两项。两个被积函数在无穷远为 $O_B(|z|^{-2})$，在原点有界。对 $U(-z)$ 一项向左闭合，方向为逆时针，$h_\kappa$ 在 $-\kappa$ 的留数为 $1$，$h_{\mathrm{E}}$ 无极点。对 $Z(z)$ 一项向右闭合，方向为顺时针，$h_\kappa$ 无极点，$h_{\mathrm{E}}$ 在 $1$ 的留数为 $-1$。故两次投影分别保留 $U(\kappa)$ 与 $Z(1)$。对边界的使用可先将有限半圆的直径向相应半平面内平移，再由连续性取回极限。最后令半径趋于无穷，弧积分为 $O_B(1/L)$，其中 $L$ 为半径。}
+{Split $D$ into the two terms above. The integrands are $O_B(|z|^{-2})$ at infinity and bounded near zero. Close the $U(-z)$ term to the left, counterclockwise. The function $h_\kappa$ has residue $1$ at $-\kappa$ and $h_{\mathrm{E}}$ has no pole there. Close the $Z(z)$ term to the right, clockwise. Now $h_\kappa$ has no pole and $h_{\mathrm{E}}$ has residue $-1$ at $1$. The projections thus keep $U(\kappa)$ and $Z(1)$, respectively. To work up to the boundary one may first translate a finite half-disk into the corresponding open half-plane and take the limit by continuity. Finally send its radius $L$ to infinity. The arc integrals are $O_B(1/L)$.}
+\end{proof}
+
+\subsection{\bi{上侧轮廓与重合点的留数}{The upper contour and the coincident residue}}
+
+\bi{在两个投影中分别取 $h=h_\kappa,h_{\mathrm{E}}$，记}
+{For the two projections take $h=h_\kappa,h_{\mathrm{E}}$ in turn and put}
+\begin{equation*}
+    f_h(z)=e^{-2Bz}R(z)Q(z)h(z),\qquad
+    q_\ell=Q(2\ell),\qquad d_\ell=i s_\ell e^{-4B\ell}=i r_\ell^2 .
+\end{equation*}
+\bi{用 \eqref{eq:factor} 的相位把虚轴拆成从原点出发的两条射线。负虚轴上相位和路径方向各产生一个负号，故}
+{Use the phase in \eqref{eq:factor} to split the imaginary axis into two outgoing rays. On the negative imaginary ray the phase and the reversal of orientation each supply a minus sign. Thus}
+\begin{equation}\label{eq:rotate}
+    \begin{aligned}
+        I[h]&=\frac{1}{2\pi}\left(\int_0^{i\infty}+\int_0^{-i\infty}\right) f_h(z)\,dz\\
+            &=\frac{1}{\pi}\int_{C_\phi}f_h(z)\,dz
+              + i\sum_{\xi>0}\operatorname*{Res}_{z=\xi}f_h(z).
+    \end{aligned}
+\end{equation}
+\bi{第二行的符号可在有限扇形上确定。上虚轴转到 $C_\phi$ 时不经过极点。从下虚轴向外走，再沿 $C_\phi$ 返回，围成正向边界。所以下虚轴积分减去上侧射线积分为 $2\pi i$ 倍留数和。由 \eqref{eq:edge}，半径 $\epsilon$ 的小弧积分是 $O_B(\epsilon^{3/2}\log(e/\epsilon))$。取外半径 $L=2N+1$，由引理~\ref{lem:gamma} 和 \eqref{eq:edge}，整个右半圆上 $f_h=O_{B,h}(L^{-2})$，包括没有指数衰减的虚轴端点。故外弧积分趋于零。这里 $\kappa$ 固定。又 $q_\ell=O_B(\ell^{-1})$，$s_\ell=O(1)$，正偶数处的留数级数绝对收敛。上述极限也可先在虚轴内侧取，理由同引理~\ref{lem:projection}。}
+{The sign in the second line can be read off on finite sectors. The upper imaginary ray rotates to $C_\phi$ without crossing poles. Going out along the lower imaginary ray and returning on $C_\phi$ gives positive orientation. The lower integral minus the upper tilted integral therefore equals $2\pi i$ times the sum of residues. By \eqref{eq:edge} the small arc of radius $\epsilon$ contributes $O_B(\epsilon^{3/2}\log(e/\epsilon))$. On the outer semicircle of radius $L=2N+1$, Lemma~\ref{lem:gamma} and \eqref{eq:edge} give $f_h=O_{B,h}(L^{-2})$ all the way to the imaginary endpoints, where there is no exponential damping. The large arc integral therefore tends to zero. Here $\kappa$ is fixed. Also $q_\ell=O_B(\ell^{-1})$ and $s_\ell=O(1)$, so the residues at the positive even integers are absolutely summable. Boundary limits can again be taken from inside the half-plane as in Lemma~\ref{lem:projection}.}
+
+\bi{在 $2\ell$ 处，\eqref{eq:rotate} 中的留数项为 $d_\ell q_\ell h(2\ell)$。在 $1$ 处则须同时看 $R$ 和 $Q$。由 \eqref{eq:residue} 与引理~\ref{lem:edge}，}
+{At $2\ell$ the contribution in \eqref{eq:rotate} is $d_\ell q_\ell h(2\ell)$. At $1$ both $R$ and $Q$ matter. By \eqref{eq:residue} and Lemma~\ref{lem:edge},}
+\begin{equation*}
+    R(z)=1-z+O((z-1)^2),\qquad
+    Q(z)=\frac{1}{1-z}+O(1),\qquad
+    \lim_{z\to1}R(z)Q(z)=1 .
+\end{equation*}
+\bi{所以 $f_{h_\kappa}$ 在 $1$ 处可去，而 $f_{h_{\mathrm{E}}}$ 在该点的留数为 $-e^{-2B}$。这给出能量一半中的 $-i\nu$。将 \eqref{eq:rotate} 代入 \eqref{eq:project}，对于 $\operatorname{Re}\kappa>0$、$\kappa\ne1$ 得}
+{Consequently $f_{h_\kappa}$ is regular at $1$, while the residue of $f_{h_{\mathrm{E}}}$ there is $-e^{-2B}$. This yields $-i\nu$ in half the energy. Inserting \eqref{eq:rotate} into \eqref{eq:project} gives, for $\operatorname{Re}\kappa>0$ and $\kappa\ne1$,}
+\begin{gather}
+    Q(\kappa)+\frac{1}{\pi}\int_{C_\phi}
+    \frac{e^{-2Bz}R(z)Q(z)}{\kappa+z}\,dz
+    +\sum_{\ell\geq1}\frac{d_\ell q_\ell}{\kappa+2\ell}
+    =\frac{1}{1-\kappa},\label{eq:physicalQ}\\
+    \frac{\widehat{E}(B)}{2}
+    =\frac{1}{2}-i\nu+\frac{1}{\pi}\int_{C_\phi}
+       \frac{e^{-2Bz}R(z)Q(z)}{1-z}\,dz
+       +\sum_{\ell\geq1}\frac{d_\ell q_\ell}{1-2\ell}.\label{eq:physicalE}
+\end{gather}
+\bi{对角留数也与 BBV (77)--(78) 的导数项相符。若 $d(\alpha)=-i e^{-2B\alpha}R(\alpha)$，则 $d(1)=0$，$-2d'(1)=-2i\nu$。这里直接在能量投影中计算了留数，因而无须交换标号极限与无穷求和。}
+{The diagonal residue also agrees with the derivative term in BBV (77)--(78). For $d(\alpha)=-i e^{-2B\alpha}R(\alpha)$ one has $d(1)=0$ and $-2d'(1)=-2i\nu$. Computing the residue directly in the energy projection avoids interchanging a limit of labels with an infinite sum.}
+
+\subsection{\bi{离散方程与证明的完成}{The discrete equation and completion of the proof}}
+
+\begin{proof}[\bi{定理~\ref{thm:main} 的证明}{Proof of Theorem~\ref{thm:main}}]
+\bi{由 \eqref{eq:edge}，$Q$ 限制在 $C_\phi$ 上属于 $L^2$，且 $\sum_\ell |d_\ell q_\ell|<\infty$。由 $|2\ell+\rho x|\geq 2\ell+x\cos\phi$，有}
+{By \eqref{eq:edge} the restriction of $Q$ to $C_\phi$ belongs to $L^2$ and $\sum_\ell |d_\ell q_\ell|<\infty$. Since $|2\ell+\rho x|\geq 2\ell+x\cos\phi$,}
+\begin{equation*}
+    \left\|\frac{1}{2\ell+\rho x}\right\|_{L^2(dx)}
+    \leq(2\ell\cos\phi)^{-1/2}.
+\end{equation*}
+\bi{因此在轮廓上对 \eqref{eq:physicalQ} 应用 \eqref{op:inverse}，并利用 $(-2\ell-\kappa)^{-1}=-(2\ell+\kappa)^{-1}$，得到按 $L^2$ 范数绝对收敛的等式}
+{We can therefore apply \eqref{op:inverse} to \eqref{eq:physicalQ} on the contour. Since $(-2\ell-\kappa)^{-1}=-(2\ell+\kappa)^{-1}$, this gives an absolutely convergent expansion in the $L^2$ norm,}
+\begin{equation}\label{eq:Qsum}
+    Q=P_1+\sum_{\ell\geq1}d_\ell q_\ell P_{-2\ell}.
+\end{equation}
+
+\bi{取值时须保留原来的点态方程。先在 \eqref{eq:physicalQ} 中取 $\kappa=2m$，再仅在积分中代入 \eqref{eq:Qsum}。\eqref{eq:physicalE} 中也作同样代入。这两个积分都是 $L^2$ 上的有界线性泛函，因为 $e^{-2Bz}R(z)$ 在射线上有界，两个分母的倒数均平方可积。将显式有理项与积分合并，用 \eqref{eq:readout} 及基的对称性得}
+{For point evaluation keep the original pointwise equation. First set $\kappa=2m$ in \eqref{eq:physicalQ} and only then insert \eqref{eq:Qsum} in its integral. Make the same substitution in the integral of \eqref{eq:physicalE}. These integrals are bounded linear functionals on $L^2$ because $e^{-2Bz}R(z)$ is bounded on the ray and both reciprocal denominators are square integrable. Combining each rational term with its integral, we obtain from \eqref{eq:readout} and symmetry of the basis}
+\begin{equation}\label{eq:sample}
+    \begin{aligned}
+        q_m&=b_m+\sum_{\ell\geq1}d_\ell q_\ell\mathsf{A}_{-2\ell,-2m},\\
+        \frac{\widehat{E}(B)}{2}
+        &=\mathsf{A}_{1,1}-i\nu+\sum_{\ell\geq1}d_\ell q_\ell b_\ell .
+    \end{aligned}
+\end{equation}
+\bi{例如第一行第 $\ell$ 项中的常数为 $-1/(2\ell+2m)$，恰为所需负指标基的常数项。整个推导只对解析函数 $Q$ 取点值。}
+{For example, the constant in the $\ell$th summand of the first line is $-1/(2\ell+2m)$, the constant term of the required negative-label entry. The point evaluations here are of the analytic function $Q$.}
+
+\bi{令 $y_\ell=r_\ell q_\ell$，则 $y\in\ell^2$。因 $d_\ell=i r_\ell^2$，\eqref{op:matrix} 将 \eqref{eq:sample} 化为}
+{Put $y_\ell=r_\ell q_\ell$, so $y\in\ell^2$. Since $d_\ell=i r_\ell^2$, formula \eqref{op:matrix} turns \eqref{eq:sample} into}
+\begin{equation*}
+    (I+iT_B)y=p,\qquad
+    \widehat{E}(B)=-2i\nu+2\mathsf{A}_{1,1}+2i\,p^{\mathsf{T}}y .
+\end{equation*}
+\bi{由引理~\ref{op:contraction}，$y$ 唯一确定。代入 \eqref{secx:generator} 得}
+{Lemma~\ref{op:contraction} determines $y$ uniquely. Substitution into \eqref{secx:generator} gives}
+\begin{equation}\label{eq:meeting}
+    \widehat{E}(B)=-2i\nu+G_B(1).
+\end{equation}
+\bi{引理~\ref{loc:sum}、\ref{op:continuation} 已给出各扇区的上侧求和与全区间延拓。\eqref{secx:sum} 将 \eqref{eq:meeting} 化为 \eqref{eq:main}，而 \eqref{secx:bound} 和 \eqref{secx:tail} 给出 \eqref{eq:error}。}
+{Lemmas~\ref{loc:sum} and \ref{op:continuation} supply upper summation and continuation of each sector over the physical interval. Substituting \eqref{secx:sum} into \eqref{eq:meeting} gives \eqref{eq:main}, and \eqref{secx:bound} and \eqref{secx:tail} give \eqref{eq:error}.}
+\end{proof}

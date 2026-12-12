@@ -1,0 +1,231 @@
+\section{\bi{轮廓方程与离散收缩估计}{The contour equation and the discrete contraction bound}}\label{sec:operator}
+
+\bi{固定 $B>0$ 和 $0<\phi<\pi/2$。将轮廓方程的 Cauchy 核分解为两个 Laplace 变换，交换两者的次序就得到半轴上的 Hankel 算子。它的实部控制方程的可逆性，虚部则给出离散路径的权重。下文取复 $L^2$ 空间，内积对第二个变量线性。}
+{Fix $B>0$ and $0<\phi<\pi/2$. Factoring the Cauchy kernel of the contour equation into two Laplace transforms and reversing their order gives a Hankel operator on the half-line. Its real part controls invertibility, and its imaginary part supplies the weights of the discrete paths. We use complex $L^2$ spaces with the inner product linear in the second argument.}
+
+\subsection{\bi{Hankel 分解}{Hankel factorization}}
+
+\bi{将射线上的函数 $h$ 与 $x\mapsto h(\rho x)$ 等同，记}
+{Identify a function $h$ on the ray with $x\mapsto h(\rho x)$ and set}
+\begin{equation}\label{op:laplace}
+    \begin{aligned}
+        w_{B,\phi}(x)&=\frac{\rho}{\pi}e^{-2B\rho x}R(\rho x),\\
+        (U_\phi f)(x)&=\int_0^\infty e^{-\rho xt}f(t)\,dt,\\
+        (Z_{B,\phi} h)(t)&=\int_0^\infty e^{-\rho xt}w_{B,\phi}(x)h(x)\,dx.
+    \end{aligned}
+\end{equation}
+\bi{这两个变换在 $L^2(0,\infty)$ 上的范数对 $B>0$ 一致有界。事实上，取绝对值后，$U_\phi$ 由实核 $e^{-xt\cos\phi}$ 控制。此实核所给算子与其伴随的乘积为 $\pi C/\cos\phi$，故 $\|U_\phi\|\leq\sqrt{\pi/\cos\phi}$。同一估计适用于 $Z_{B,\phi}$ 的变换部分，且 $w_{B,\phi}$ 一致有界。}
+{Both transforms are bounded on $L^2(0,\infty)$ uniformly in $B>0$. Indeed, taking absolute values bounds $U_\phi$ by the operator with real kernel $e^{-xt\cos\phi}$. The product of this real operator with its adjoint is $\pi C/\cos\phi$, so $\|U_\phi\|\leq\sqrt{\pi/\cos\phi}$. The same estimate applies to the transform in $Z_{B,\phi}$, and $w_{B,\phi}$ is uniformly bounded.}
+
+\bi{将两条射线 $C_{\pm\phi}$ 都定向为从原点向外，对 $u\geq 0$ 令}
+{Orient both rays $C_{\pm\phi}$ away from the origin and for $u\geq 0$ put}
+\begin{equation}\label{op:kernel}
+    h_B^{\pm}(u)=\frac{1}{\pi}\int_{C_{\pm\phi}}e^{-(2B+u)z}R(z)\,dz.
+\end{equation}
+\bi{先对紧支撑于开半轴的光滑函数交换积分，再由有界性延拓，得到}
+{Interchanging the integrals first on smooth functions compactly supported in the open half-line and then extending by boundedness gives}
+\begin{equation}\label{op:product}
+    U_\phi Z_{B,\phi}=K_{B,\phi},\qquad
+    Z_{B,\phi}U_\phi=\mathcal{H}_B,\qquad
+    \mathcal{H}_B(t,s)=h_B^{+}(t+s).
+\end{equation}
+\bi{记 $X_B=(\mathcal{H}_B+\mathcal{H}_B^*)/2$，对 $a>0$ 记 $e_a(t)=e^{-at}$，并令}
+{Write $X_B=(\mathcal{H}_B+\mathcal{H}_B^*)/2$, set $e_a(t)=e^{-at}$ for $a>0$, and define}
+\begin{equation}\label{op:columns}
+    r_\ell=\sqrt{s_\ell}\,e^{-2B\ell},
+    \qquad V_B c=\sum_{\ell\geq 1}r_\ell c_\ell e_{2\ell},
+    \qquad V_B:\ell^2\longrightarrow L^2(0,\infty).
+\end{equation}
+
+\begin{lemma}\label{op:hankel}
+\bi{上侧与下侧之差由离散留数给出。}
+{The discrete residues give the difference between the upper and lower integrals.}
+\begin{equation}\label{op:jump}
+    \mathcal{H}_B-\mathcal{H}_B^*=-2iV_BV_B^*,
+    \qquad \mathcal{H}_B=X_B-iV_BV_B^*.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{由于 $h_B^{-}=\overline{h_B^{+}}$，下侧的核正是伴随算子的核。由 Stirling 公式，$s_\ell=2\ell\binom{2\ell}{\ell}^{2}16^{-\ell}=O(1)$，故 $\|V_B\|_{\mathrm{HS}}^2=\sum_{\ell\geq 1}r_\ell^2/(4\ell)<\infty$。沿上射线向外，再沿下射线返回，闭合轮廓为顺时针方向。取外弧半径 $L=2N+1$ 和内弧半径 $\epsilon$，两弧的积分分别为 $O_\phi(L e^{-(2B+u)L\cos\phi})$ 和 $O(\epsilon)$，这里用了奇数半径大圆弧上的一致界。令 $L\to\infty$、$\epsilon\to 0$，留数定理给出}
+{Since $h_B^{-}=\overline{h_B^{+}}$, the lower kernel is that of the adjoint. Stirling's formula gives $s_\ell=2\ell\binom{2\ell}{\ell}^{2}16^{-\ell}=O(1)$, so $\|V_B\|_{\mathrm{HS}}^2=\sum_{\ell\geq 1}r_\ell^2/(4\ell)<\infty$. Traversing the upper ray outwards and the lower ray inwards gives a clockwise contour. On the outer arc of radius $L=2N+1$ and the inner arc of radius $\epsilon$, the integrals are $O_\phi(L e^{-(2B+u)L\cos\phi})$ and $O(\epsilon)$, respectively, by the uniform bound on large arcs of odd radius. Taking $L\to\infty$ and $\epsilon\to 0$ in the residue theorem yields}
+\begin{equation*}
+    h_B^{+}(u)-h_B^{-}(u)
+    =-2i\sum_{\ell\geq 1}s_\ell e^{-2\ell(2B+u)}
+    =-2i\sum_{\ell\geq 1}r_\ell^2 e^{-2\ell u}.
+\end{equation*}
+\bi{取 $u=t+s$ 便得 \eqref{op:jump}，其中秩一算子级数按迹范数收敛。}
+{Setting $u=t+s$ gives \eqref{op:jump}, with the series of rank-one operators converging in trace norm.}
+\end{proof}
+
+\subsection{\bi{一致的二次型估计}{A uniform quadratic form estimate}}
+
+\begin{lemma}\label{op:positive}
+\bi{令 $q=1/\sqrt{2}$，$c_*=1-q$。对每个 $B>0$，$\mathcal{R}_B=(I+\mathcal{H}_B)^{-1}$ 存在，且}
+{Let $q=1/\sqrt{2}$ and $c_*=1-q$. For every $B>0$ the inverse $\mathcal{R}_B=(I+\mathcal{H}_B)^{-1}$ exists, and}
+\begin{equation}\label{op:lower}
+    \begin{aligned}
+        I+X_B&\geq c_* I, &\|\mathcal{R}_B\|&\leq c_*^{-1},\\
+        V_BV_B^*&\leq I+X_B, &\|V_B\|&\leq 1.
+    \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{取 $f\in C_c^\infty(0,\infty)$，令 $F(z)=\int_0^\infty e^{-zt}f(t)\,dt$。用 \eqref{op:kernel} 并交换积分，得到}
+{Take $f\in C_c^\infty(0,\infty)$ and set $F(z)=\int_0^\infty e^{-zt}f(t)\,dt$. By \eqref{op:kernel} and Fubini's theorem,}
+\begin{equation*}
+    \langle f,\mathcal{H}_B f\rangle
+    =\frac{1}{\pi}\int_{C_\phi}e^{-2Bz}R(z)F(z)\overline{F(\bar{z})}\,dz.
+\end{equation*}
+\bi{在 $R$ 中分出常数 $d\in\mathbb{C}$，将常数项转到正实轴，余项转到正虚轴。两个被积函数在各自转过的扇形内均无极点。分部积分两次得 $F(z)=O((1+|z|)^{-2})$，在闭右半平面内一致。由于 $R$ 在 $\phi\leq\arg z\leq\pi/2$ 内有界，半径为 $L$ 和 $\epsilon$ 的外弧和内弧分别贡献 $O(L^{-3})$ 和 $O(\epsilon)$。因此}
+{Split off a constant $d\in\mathbb{C}$ from $R$. Rotate the constant term to the positive real axis and the remainder to the positive imaginary axis. Each integrand is free of poles in its swept sector. Two integrations by parts give $F(z)=O((1+|z|)^{-2})$ uniformly in the closed right half-plane. Since $R$ is bounded for $\phi\leq\arg z\leq\pi/2$, the outer and inner arcs of radii $L$ and $\epsilon$ contribute $O(L^{-3})$ and $O(\epsilon)$, respectively. Hence}
+\begin{align*}
+    \langle f,\mathcal{H}_B f\rangle &= d\,L_B(f)+W_d(f),\\
+    L_B(f)&=\frac{1}{\pi}\int_0^\infty e^{-2Bx}|F(x)|^2\,dx,\\
+    W_d(f)&=\frac{i}{\pi}\int_0^\infty e^{-2iB\omega}
+    (R(i\omega)-d)F(i\omega)\overline{F(-i\omega)}\,d\omega .
+\end{align*}
+\bi{将 $f$ 按零延拓，由 Plancherel 公式有}
+{Applying Plancherel's formula to the extension of $f$ by zero gives}
+\begin{equation*}
+    \frac{1}{\pi}\int_0^\infty |F(i\omega)F(-i\omega)|\,d\omega
+    \leq\frac{1}{2\pi}\int_{\mathbb{R}}|F(i\omega)|^2\,d\omega
+    =\|f\|_2^2.
+\end{equation*}
+\bi{先取 $d=0$。由 $|R(i\omega)|=1$ 得 $|\langle f,\mathcal{H}_B f\rangle|\leq\|f\|_2^2$。根据 \eqref{op:jump}，该二次型的虚部是 $-\|V_B^* f\|_2^2$，故 $\|V_B\|\leq 1$。}
+{First take $d=0$. Since $|R(i\omega)|=1$, we have $|\langle f,\mathcal{H}_B f\rangle|\leq\|f\|_2^2$. By \eqref{op:jump} the imaginary part of the form is $-\|V_B^* f\|_2^2$, giving $\|V_B\|\leq 1$.}
+
+\bi{再取 $d=(1-i)/2$。由 \eqref{eq:quadrant} 得 $|W_d(f)|\leq q\|f\|_2^2$。因 $L_B(f)\geq 0$，取实部即得 $\langle f,X_B f\rangle\geq-q\|f\|_2^2$。若将实部与虚部相加，常数项完全消去，得到}
+{Now take $d=(1-i)/2$. By \eqref{eq:quadrant}, $|W_d(f)|\leq q\|f\|_2^2$. Since $L_B(f)\geq 0$, taking real parts gives $\langle f,X_B f\rangle\geq-q\|f\|_2^2$. Adding the real and imaginary parts cancels the constant term exactly, giving}
+\begin{equation*}
+    \langle f,X_B f\rangle-\|V_B^* f\|_2^2
+    =\operatorname{Re} W_d(f)+\operatorname{Im} W_d(f)
+    \geq-\sqrt{2}\,q\|f\|_2^2=-\|f\|_2^2.
+\end{equation*}
+\bi{由稠密性，这些不等式对全体 $f\in L^2(0,\infty)$ 成立。$I+\mathcal{H}_B$ 及其伴随的实部均为 $I+X_B\geq c_* I$，故二者都满足 $\|Af\|_2\geq c_*\|f\|_2$。前者的像既闭又稠密，这就证明了可逆性和逆的范数界。}
+{By density these inequalities hold for all $f\in L^2(0,\infty)$. Both $I+\mathcal{H}_B$ and its adjoint have real part $I+X_B\geq c_* I$, so each satisfies $\|Af\|_2\geq c_*\|f\|_2$. The range of the former is closed and dense, proving invertibility and the bound on the inverse.}
+\end{proof}
+
+\subsection{\bi{基的延拓与对称性}{Continuation and symmetry of the basis}}
+
+\begin{lemma}\label{op:continuation}
+\bi{当 $B>0$ 时，\eqref{eq:contour} 在未加权的 $L^2$ 空间上有唯一解。对固定的 $\alpha,\beta\in\mathcal{I}$，\eqref{eq:readout} 给出关于 $B$ 局部全纯的函数，满足}
+{For $B>0$ equation \eqref{eq:contour} has a unique solution in unweighted $L^2$. For fixed $\alpha,\beta\in\mathcal{I}$, the function in \eqref{eq:readout} is locally holomorphic in $B$ and satisfies}
+\begin{equation*}
+    \mathsf{A}_{\alpha,\beta}=\mathsf{A}_{\beta,\alpha},
+    \qquad
+    \sup_{B>0}\bigl(\|P_\alpha\|_2+|\mathsf{A}_{\alpha,\beta}|\bigr)<\infty.
+\end{equation*}
+\bi{它在 $v=v(B)$ 处给出 $A_{\alpha,\beta}$ 的上侧 Borel 和沿正实区间的延拓。}
+{At $v=v(B)$ it gives the continuation of the upper lateral Borel sum of $A_{\alpha,\beta}$ along the positive real interval.}
+\end{lemma}
+
+\begin{proof}
+\bi{由 \eqref{op:product} 和 \eqref{op:lower}，直接相乘验证}
+{By \eqref{op:product} and \eqref{op:lower}, direct multiplication verifies}
+\begin{equation}\label{op:inverse}
+    (I+K_{B,\phi})^{-1}=I-U_\phi\mathcal{R}_B Z_{B,\phi}.
+\end{equation}
+\bi{右端在 $B>0$ 上一致有界。记 $u_\alpha(x)=(\alpha-\rho x)^{-1}\in L^2(0,\infty)$。在 $L^2$ 上引入连续的复双线性形式}
+{The right-hand side is uniformly bounded for $B>0$. Put $u_\alpha(x)=(\alpha-\rho x)^{-1}\in L^2(0,\infty)$. Introduce the continuous complex bilinear form on $L^2$ given by}
+\begin{equation*}
+    [h,k]_w=\int_0^\infty w_{B,\phi}(x)h(x)k(x)\,dx.
+\end{equation*}
+\bi{于是 $P_\alpha=(I+K_{B,\phi})^{-1}u_\alpha$，而 $\mathsf{A}_{\alpha,\beta}-(\alpha+\beta)^{-1}=[P_\alpha,u_\beta]_w$，从而得到所述一致界。在 $\operatorname{Re}(B\rho)>0$ 内，乘子 $w_{B,\phi}$ 作为 $L^\infty$ 值函数全纯，因为各阶导数随 $x$ 指数衰减，对 $B$ 局部一致。故 \eqref{op:product} 中两个算子均按算子范数全纯，$(I+K_{B,\phi})^{-1}$ 和 $\mathcal{R}_B$ 在每个正实 $B$ 的邻域内全纯。由第~\ref{sec:local}~节，充分小的正 $v$ 上所得标量恰为指定的上侧和。代入 $B=(v^{-1}-\log 4)/2$，延拓的唯一性保证在整个 $0<v<1/\log 4$ 上结果与所取射线无关。}
+{Thus $P_\alpha=(I+K_{B,\phi})^{-1}u_\alpha$ and $\mathsf{A}_{\alpha,\beta}-(\alpha+\beta)^{-1}=[P_\alpha,u_\beta]_w$, giving the asserted uniform bound. On $\operatorname{Re}(B\rho)>0$ the multiplier $w_{B,\phi}$ is holomorphic with values in $L^\infty$, since its derivatives of every order decay exponentially in $x$ locally uniformly in $B$. Thus the two products in \eqref{op:product} are holomorphic in operator norm, and $(I+K_{B,\phi})^{-1}$ and $\mathcal{R}_B$ are holomorphic near each positive real $B$. By Section~\ref{sec:local} the resulting scalar agrees with the prescribed upper lateral sum for small positive $v$. Substituting $B=(v^{-1}-\log 4)/2$, uniqueness of continuation makes it independent of the ray throughout $0<v<1/\log 4$.}
+
+\bi{因 $K_{B,\phi}$ 的核为 $w_{B,\phi}(y)/(\rho(x+y))$，有 $[K_{B,\phi}h,k]_w=[h,K_{B,\phi}k]_w$。交换积分可由有界的 $w_{B,\phi}$ 及作用在绝对值上的 Carleman 算子保证。于是}
+{The kernel of $K_{B,\phi}$ is $w_{B,\phi}(y)/(\rho(x+y))$, so $[K_{B,\phi}h,k]_w=[h,K_{B,\phi}k]_w$. The bounded multiplier $w_{B,\phi}$ and the Carleman operator applied to absolute values justify the exchange of integrals. Hence}
+\begin{equation*}
+    [P_\alpha,u_\beta]_w
+    =[P_\alpha,(I+K_{B,\phi})P_\beta]_w
+    =[u_\alpha,P_\beta]_w,
+\end{equation*}
+\bi{这就证明了基的对称性。}
+{which proves symmetry of the basis.}
+\end{proof}
+
+\bi{从 \eqref{op:product} 可将解延拓到 $\operatorname{Re}\kappa>0$，避开 $\kappa=\alpha$。具体地，}
+{By \eqref{op:product} the solution extends to $\operatorname{Re}\kappa>0$ away from $\kappa=\alpha$. Explicitly,}
+\begin{equation}\label{op:extension}
+    \begin{aligned}
+        P_\alpha(\kappa)&=\frac{1}{\alpha-\kappa}
+        -\int_0^\infty e^{-\kappa t}(Z_{B,\phi}P_\alpha)(t)\,dt,\\
+        P_\alpha(2m)&=\mathsf{A}_{\alpha,-2m}\qquad(m\geq 1).
+    \end{aligned}
+\end{equation}
+\bi{第一行的积分由 Cauchy--Schwarz 不等式在紧集上一致控制。取 $\kappa=2m$，代入 \eqref{op:laplace} 并交换积分，所得分母为 $2m+\rho x$，即得第二行。}
+{Cauchy--Schwarz controls the first integral uniformly on compact sets. At $\kappa=2m$, inserting \eqref{op:laplace} and interchanging integrals gives the denominator $2m+\rho x$, proving the second line.}
+
+\bi{若 $a>0$ 且 $-a\in\mathcal{I}$，则 $u_{-a}=-U_\phi e_a$。由 \eqref{op:inverse} 得 $P_{-a}=-U_\phi\mathcal{R}_B e_a$。对正指标取 $g_1=Z_{B,\phi}u_1$，则 $\sup_{B>0}\|g_1\|_2<\infty$，且 $P_1=u_1-U_\phi\mathcal{R}_B g_1$。这两个公式中的 Laplace 变换均可在右半平面内求值。由 \eqref{op:extension} 得}
+{For $a>0$ with $-a\in\mathcal{I}$ we have $u_{-a}=-U_\phi e_a$, so \eqref{op:inverse} gives $P_{-a}=-U_\phi\mathcal{R}_B e_a$. For the positive index put $g_1=Z_{B,\phi}u_1$. Then $\sup_{B>0}\|g_1\|_2<\infty$ and $P_1=u_1-U_\phi\mathcal{R}_B g_1$. Both Laplace transforms can be evaluated in the right half-plane. By \eqref{op:extension},}
+\begin{equation}\label{op:matrix}
+    \begin{aligned}
+        \mathsf{A}_{-2\ell,-2m}
+        &=-\langle e_{2m},\mathcal{R}_B e_{2\ell}\rangle,\\
+        (V_B^*\mathcal{R}_B V_B)_{m\ell}
+        &=-r_m r_\ell \mathsf{A}_{-2\ell,-2m},\\
+        b_\ell=\mathsf{A}_{1,-2\ell}
+        &=\frac{1}{1-2\ell}-\langle e_{2\ell},\mathcal{R}_B g_1\rangle.
+    \end{aligned}
+\end{equation}
+
+\bi{为给出显式的截断常数，还可直接控制两个端点量。对 $f\in C_c^\infty(0,\infty)$ 令 $F(z)=\int_0^\infty e^{-zt}f(t)\,dt$，如引理~\ref{op:positive} 中那样转到正虚轴，得到}
+{For an explicit truncation constant we bound two endpoint quantities directly. For $f\in C_c^\infty(0,\infty)$ put $F(z)=\int_0^\infty e^{-zt}f(t)\,dt$. Rotating to the positive imaginary axis as in Lemma~\ref{op:positive} gives}
+\begin{equation*}
+    \begin{aligned}
+        \langle f,g_1\rangle
+        &=\frac{i}{\pi}\int_0^\infty
+        \frac{e^{-2Bi\omega}R(i\omega)\overline{F(-i\omega)}}{1-i\omega}\,d\omega,\\
+        {}[u_1,u_1]_w
+        &=\frac{i}{\pi}\int_0^\infty
+        \frac{e^{-2Bi\omega}R(i\omega)}{(1-i\omega)^2}\,d\omega .
+    \end{aligned}
+\end{equation*}
+\bi{两个被积函数在外弧上分别为 $O(|z|^{-3})$ 与 $O(|z|^{-2})$，源点 $1$ 位于旋转区域之外。由 Cauchy--Schwarz 不等式、Plancherel 公式及 $\int_0^\infty(1+\omega^2)^{-1}\,d\omega=\pi/2$，得 $\|g_1\|_2\leq 1$ 和 $|[u_1,u_1]_w|\leq1/2$。在 $[P_1,u_1]_w$ 中代入 $P_1$ 的表达式，将 $U_\phi$ 以双线性转置移到另一边，便有}
+{The integrands are respectively $O(|z|^{-3})$ and $O(|z|^{-2})$ on the outer arc. The source at $1$ lies outside the swept region. Cauchy--Schwarz, Plancherel and $\int_0^\infty(1+\omega^2)^{-1}\,d\omega=\pi/2$ give $\|g_1\|_2\leq 1$ and $|[u_1,u_1]_w|\leq1/2$. Inserting the expression for $P_1$ in $[P_1,u_1]_w$ and moving $U_\phi$ across by bilinear transposition gives}
+\begin{equation}\label{op:direct}
+    \mathsf{A}_{1,1}=\frac{1}{2}+[u_1,u_1]_w
+        -\int_0^\infty g_1(t)(\mathcal{R}_B g_1)(t)\,dt,
+    \qquad |\mathsf{A}_{1,1}|\leq 1+c_*^{-1}.
+\end{equation}
+
+\subsection{\bi{离散算子的严格收缩性}{Strict contraction of the discrete operator}}
+
+\bi{令 $T_B=V_B^*\mathcal{R}_B V_B$，$p_\ell=r_\ell b_\ell$。由于 $\|e_{2\ell}\|_2=1/(2\sqrt{\ell})$，由 \eqref{op:matrix} 得 $b_\ell=O(\ell^{-1/2})$，常数与 $B$ 无关。于是 $p\in\ell^2$。}
+{Set $T_B=V_B^*\mathcal{R}_B V_B$ and $p_\ell=r_\ell b_\ell$. Since $\|e_{2\ell}\|_2=1/(2\sqrt{\ell})$, equation \eqref{op:matrix} gives $b_\ell=O(\ell^{-1/2})$ uniformly in $B$. Thus $p\in\ell^2$.}
+
+\begin{lemma}\label{op:contraction}
+\bi{离散算子满足一致估计}
+{The discrete operator satisfies the uniform bound}
+\begin{equation}\label{op:strict}
+    \|T_B\|\leq \tau,\qquad \tau=q=\frac{1}{\sqrt{2}}<1
+    \qquad (B>0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{由 \eqref{op:jump} 和预解式恒等式，}
+{By \eqref{op:jump} and the resolvent identity,}
+\begin{equation*}
+    \mathcal{R}_B-\mathcal{R}_B^*
+    =\mathcal{R}_B^*(\mathcal{H}_B^*-\mathcal{H}_B)\mathcal{R}_B
+    =2i\mathcal{R}_B^*V_BV_B^*\mathcal{R}_B .
+\end{equation*}
+\bi{左右分别乘以 $V_B^*$ 和 $V_B$，得 $T_B-T_B^*=2iT_B^*T_B$。展开平方范数便有}
+{Multiplying on the left by $V_B^*$ and on the right by $V_B$ gives $T_B-T_B^*=2iT_B^*T_B$. Expanding the squared norm yields}
+\begin{equation}\label{op:pythagoras}
+    \|(I+iT_B)u\|_2^2+\|T_Bu\|_2^2=\|u\|_2^2
+    \qquad (u\in\ell^2).
+\end{equation}
+
+\bi{令 $A=I+X_B$。由 \eqref{op:lower}，$A^{-1/2}V_BV_B^*A^{-1/2}\leq I$，故 $\|A^{-1/2}V_B\|\leq 1$，即 $0\leq S=V_B^*A^{-1}V_B\leq I$。再由 $A=I+\mathcal{H}_B+iV_BV_B^*$，应用与 \eqref{op:inverse} 相同的乘积求逆公式，得到}
+{Put $A=I+X_B$. By \eqref{op:lower} we have $A^{-1/2}V_BV_B^*A^{-1/2}\leq I$, so $\|A^{-1/2}V_B\|\leq 1$ and $0\leq S=V_B^*A^{-1}V_B\leq I$. Since $A=I+\mathcal{H}_B+iV_BV_B^*$, the same product inversion formula as in \eqref{op:inverse} gives}
+\begin{equation*}
+    (I+iT_B)^{-1}=I-iS,\qquad
+    \|(I+iT_B)^{-1}\|^2=\|I+S^2\|\leq 2 .
+\end{equation*}
+\bi{因此 \eqref{op:pythagoras} 左端第一项至少为 $\|u\|_2^2/2$，第二项至多为 $\|u\|_2^2/2$，即得 \eqref{op:strict}。}
+{Thus the first term in \eqref{op:pythagoras} is at least $\|u\|_2^2/2$, leaving at most $\|u\|_2^2/2$ for the second. This proves \eqref{op:strict}.}
+\end{proof}

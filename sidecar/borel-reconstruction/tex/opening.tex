@@ -1,0 +1,128 @@
+\begingroup
+\small
+\textbf{\color{ink}\bi{摘要}{Abstract.}}\enspace
+\bi{给定二维 $O(4)$ 非线性 $\sigma$ 模型的有限区间 Bethe 方程，本文证明 Bajnok、Balog 与 Vona 的扇区展开（trans-series）在每个正费米快度 $B$ 都能重构归一化基态能量。固定扇区的上侧 Borel 和由同一个轮廓方程给出。我们先证明各条上侧锐角射线在小正耦合处给出同一解析芽，再用 Gamma 商的相角估计使轮廓方程在整个物理区间可逆。留数之间的离散传递算子范数至多为 $1/\sqrt{2}$。按扇区总阶求和时，第 $n$ 项的绝对值至多为 $M e^{-4Bn/5}$，其中 $M$ 与 $n$ 和 $B$ 无关。最后从独立的 Bethe 解作两次 Cauchy 投影，在重合源点直接算出体项 $-2i e^{-2B}$。}
+{For the finite-interval Bethe equation of the two-dimensional $O(4)$ nonlinear $\sigma$ model, we prove that the trans-series of Bajnok, Balog and Vona reconstructs the normalized ground-state energy at every positive Fermi rapidity $B$. A single contour equation gives the upper lateral Borel sums of the fixed sectors. We identify a common small-coupling germ for all acute upper rays and control the inverse on the full physical interval by a phase bound for a gamma quotient. The discrete transfer operator between residues has norm at most $1/\sqrt{2}$. When terms are grouped by total sector weight, the $n$th term has modulus at most $M e^{-4Bn/5}$ with $M$ independent of $n$ and $B$. Two Cauchy projections of the independent Bethe solution finally recover the bulk term $-2i e^{-2B}$ directly at the coincident source.}
+\par
+\endgroup
+
+\section{\bi{重构问题}{The reconstruction problem}}\label{sec:problem}
+
+\bi{在有限密度下，一个精确的积分方程和一个全阶形式展开可以描述同一个物理量。即便每个幂次的系数都已知，仍须决定如何求和，以及所得函数是否遗漏了小于任意幂次的贡献。下文从两种定义分别构造函数，再以精确恒等式比较二者。}
+{At finite density an exact integral equation and an all-orders formal expansion can describe the same observable. Even with every power-series coefficient known, one must specify a summation and determine whether the resulting function misses terms smaller than every power. In the case considered here the two constructions can be carried out independently and their values compared by an identity.}
+
+\bi{Bajnok、Balog 与 Vona（下称 BBV）分析了 $O(4)$ 模型的复苏结构 \cite{BBV22}，给出了有序路径展开 \cite{BBV23}，又把该方法推广到多种可积场论的守恒荷 \cite{BBV}。BBV 在 \cite[式 (88) 后及第 9 节]{BBV} 将上侧求和与物理解的相等列为假设。第 7 节给出了数值证据，其中 $B=0.1$ 时直接比较了能量。本文证明这个假设中有关 $O(4)$ 能量的命题，采用 \cite[问题 62]{Atlas} 的逐扇区表述。}
+{Bajnok, Balog and Vona (BBV) studied resurgence in the $O(4)$ model \cite{BBV22}, gave the ordered path expansion \cite{BBV23} and extended the method to conserved charges in a range of integrable field theories \cite{BBV}. In \cite[after (88) and in Section 9]{BBV} they take equality of the lateral sum with the physical solution as an assumption. Section 7 gives numerical evidence, including a direct comparison of energies at $B=0.1$. We prove the $O(4)$ energy case of this assumption in the sector-by-sector formulation of \cite[Problem 62]{Atlas}.}
+
+\subsection{\bi{独立定义的能量}{The independently defined energy}}
+
+\bi{取质量为单位。对 $B>0$，令 $\chi_B\in L^2([-B,B])$ 满足}
+{Use units in which the mass is one. For $B>0$ let $\chi_B\in L^2([-B,B])$ satisfy}
+\begin{equation}\label{eq:bethe}
+    \begin{aligned}
+        \chi_B(x)-\int_{-B}^{B}K(x-y)\chi_B(y)\,dy&=\cosh x
+            &&(-B\leq x\leq B),\\
+        K(x)&=\int_{\mathbb{R}} e^{-i\omega x}m(\omega)\,\frac{d\omega}{2\pi},
+            & m(\omega)&=\frac{2}{1+e^{\pi|\omega|}} .
+    \end{aligned}
+\end{equation}
+\bi{方程按几乎处处的意义成立。所求能量与两个展开变量为}
+{The equation holds almost everywhere. The energy and the two expansion variables are}
+\begin{equation}\label{eq:energy}
+    \widehat{E}(B)=\frac{16 e^{-2B}}{2\pi}\int_{-B}^{B}\chi_B(x)\cosh x\,dx,
+    \qquad v(B)=\frac{1}{2B+2\log 2},\qquad \nu(B)=e^{-2B}.
+\end{equation}
+\bi{这是 BBV 的 $\widehat{E}=2W_{1,1}$ 归一化 \cite[式 (6)、(8)、(46)、(48)、(107)、(134)]{BBV}。下文用正号 Fourier 变换 $\widehat{f}(\omega)=\int_{\mathbb{R}} e^{i\omega x} f(x)\,dx$。}
+{This is the normalization $\widehat{E}=2W_{1,1}$ of BBV \cite[(6), (8), (46), (48), (107), (134)]{BBV}. We use the Fourier convention $\widehat{f}(\omega)=\int_{\mathbb{R}} e^{i\omega x} f(x)\,dx$.}
+
+\begin{lemma}\label{lem:bethe}
+\bi{方程 \eqref{eq:bethe} 的解存在唯一，且有实偶的 $C^1([-B,B])$ 代表元。核满足 $\int_{\mathbb{R}}K=1$ 和 $|K(x)|+|K'(x)|=O((1+|x|)^{-2})$。}
+{Equation \eqref{eq:bethe} has a unique solution with a real even $C^1([-B,B])$ representative. The kernel satisfies $\int_{\mathbb{R}}K=1$ and $|K(x)|+|K'(x)|=O((1+|x|)^{-2})$.}
+\end{lemma}
+
+\begin{proof}
+\bi{乘子 $m$ 与 $-i\omega m$ 在零点连续，在两个开半轴上各有可积的一阶和二阶导数。对逆变换在两个半轴分别作两次分部积分。第一次在零点的边界项相消，第二次的导数跳跃给出至多 $O(|x|^{-2})$ 的贡献。这也控制了余项。当 $x$ 有界时，乘子的可积性即给出所需估计，Fourier 反演给出总积分 $m(0)=1$。}
+{The multipliers $m$ and $-i\omega m$ are continuous at zero and have integrable first and second derivatives on each open half-line. Integrate by parts twice on the two halves of the inverse transform. The first boundary terms at zero cancel. The jump of the derivative in the second step contributes at most $O(|x|^{-2})$, as does the remainder. Integrability of the multipliers controls bounded $x$, and Fourier inversion gives total integral $m(0)=1$.}
+
+\bi{将区间上的 $f$ 零延拓到全直线。由 $|\widehat{f}|^2\leq 2B\|f\|_2^2$，在 $|\omega|\leq h=\pi/(4B)$ 中的 Fourier 平方质量按 $d\omega/(2\pi)$ 计至多为总量的一半。于是}
+{Extend an interval function $f$ by zero. Since $|\widehat{f}|^2\leq 2B\|f\|_2^2$, the band $|\omega|\leq h=\pi/(4B)$ carries at most half the Fourier mass in the measure $d\omega/(2\pi)$. Thus}
+\begin{equation*}
+    \|K*f\|_2^2
+    =\int_{\mathbb{R}}m(\omega)^2|\widehat{f}(\omega)|^2\,\frac{d\omega}{2\pi}
+    \leq\frac{1+m(h)^2}{2}\|f\|_2^2.
+\end{equation*}
+\bi{限制回原区间后仍为严格收缩。唯一性给出实性和偶性，方程右端与卷积之和给出所述代表元。}
+{Restriction back to the interval preserves the strict contraction bound. Uniqueness gives reality and evenness. Adding the convolution to the source gives the claimed representative.}
+\end{proof}
+
+\subsection{\bi{逐阶基与路径权重}{The formal basis and path weight}}
+
+\bi{所有 BBV 公式编号均指 \cite{BBV} 的 arXiv 第二版。令 $\mathcal{I}=\{1,-2,-4,\ldots\}$。在原点展开}
+{Equation numbers for BBV refer to arXiv version 2 of \cite{BBV}. Put $\mathcal{I}=\{1,-2,-4,\ldots\}$. Expand at zero}
+\begin{equation}\label{eq:ratio}
+    R(z)=\frac{\Gamma(1-z/2)\Gamma((1+z)/2)}
+                  {\Gamma(1+z/2)\Gamma((1-z)/2)},\qquad
+    a(z)=4^z R(z)=\sum_{j\geq 0} a_j z^j .
+\end{equation}
+\bi{对 $\alpha\in\mathcal{I}$ 和整数 $m\geq 0$，以如下实 $L^2(0,\infty)$ 方程定义加权系数 $p_{\alpha,m}$，其中 $x>0$。}
+{For $\alpha\in\mathcal{I}$ and integers $m\geq 0$, define the weighted coefficients $p_{\alpha,m}$ by the following equation in real $L^2(0,\infty)$, with $x>0$.}
+\begin{equation}\label{eq:formal}
+    p_{\alpha,m}(x)+
+    \sum_{j=0}^{m}\int_0^\infty
+    \frac{e^{-(x+y)/2} a_j y^j p_{\alpha,m-j}(y)}{\pi(x+y)}\,dy
+    =\frac{e^{-x/2}x^m}{\alpha^{m+1}} .
+\end{equation}
+\bi{对 $\alpha,\beta\in\mathcal{I}$，形式级数 $A_{\alpha,\beta}$ 由下式唯一指定。}
+{For $\alpha,\beta\in\mathcal{I}$ the formal series $A_{\alpha,\beta}$ is specified by}
+\begin{equation}\label{eq:entry}
+    \begin{aligned}
+        {}[v^0]A_{\alpha,\beta}&=\frac{1}{\alpha+\beta},\\
+        {}[v^{m+1}]A_{\alpha,\beta}
+        &=\frac{1}{\pi}\sum_{j+k+h=m}\frac{a_j}{\beta^{h+1}}
+        \int_0^\infty e^{-y/2}y^{j+h}p_{\alpha,k}(y)\,dy .
+    \end{aligned}
+\end{equation}
+\bi{三重和的下标均非负。这正是 BBV (57)、(59) 乘入指数权并取系数后的形式。$\alpha+\beta$ 从不为零，无须在该处减极。BBV (46)、(100)--(108) 中取 $a=b=0$、$L=-2\log 2$，故 \eqref{eq:ratio} 中含有 $4^z$。这里 $a(z)$ 表示核函数，与 BBV 的常数 $a$ 有别。}
+{The triple sum uses nonnegative indices. These are BBV (57), (59) after exponential weighting and coefficient extraction. The sum $\alpha+\beta$ never vanishes, so pole subtraction at that locus is unnecessary. The choice $a=b=0$, $L=-2\log 2$ in BBV (46), (100)--(108) accounts for $4^z$ in \eqref{eq:ratio}. Our function $a(z)$ is distinct from the constant $a$ of BBV.}
+
+\bi{令 $s_\ell$ 为正的留数权重，$\operatorname{Comp}(n)$ 为 $n$ 的所有有序正整数分拆。对 $\gamma=(\ell_1,\ldots,\ell_r)$，令 $\alpha_0=\alpha_{r+1}=1$ 且 $\alpha_j=-2\ell_j$ 对 $1\leq j\leq r$ 成立。规定}
+{Let $s_\ell$ be the positive residue weight and let $\operatorname{Comp}(n)$ denote the ordered compositions of $n$ into positive integers. For $\gamma=(\ell_1,\ldots,\ell_r)$ set $\alpha_0=\alpha_{r+1}=1$ and $\alpha_j=-2\ell_j$ for $1\leq j\leq r$. Define}
+\begin{equation}\label{eq:path}
+    s_\ell=\frac{[(2\ell-1)!!]^2}{2^{2\ell-1}\ell!(\ell-1)!},\qquad
+    F_n=2\sum_{\gamma\in\operatorname{Comp}(n)}
+        \left(\prod_{j=1}^r i s_{\ell_j}\right)
+        \prod_{j=0}^{r}A_{\alpha_j,\alpha_{j+1}} .
+\end{equation}
+\bi{因此 $F_0=2A_{1,1}$ 来自空分拆，$F_1=2i s_1 A_{1,-2}A_{-2,1}$。每个 $F_n$ 只涉及有限次形式 Cauchy 乘法。式 \eqref{eq:path} 按 BBV (60)、(63)、(70)--(71)、(134)--(135) 逐节点书写。每个节点只带一个 $i$，末边也取同一指标 $-2\ell_r$。第~\ref{sec:physical}~节将从留数独立核对这两个约定。}
+{Thus the empty composition gives $F_0=2A_{1,1}$, and $F_1=2i s_1 A_{1,-2}A_{-2,1}$. Each $F_n$ involves only finite formal Cauchy products. Formula \eqref{eq:path} writes out BBV (60), (63), (70)--(71), (134)--(135) node by node. Each node carries one factor of $i$ and the last edge uses the same label $-2\ell_r$. Section~\ref{sec:physical} checks both conventions independently by residues.}
+
+\subsection{\bi{求和约定与主定理}{Summation convention and main theorem}}
+
+\begin{definition}\label{def:upper}
+\bi{设 $F=\sum_{j\geq 0}c_j v^j$。若 $\widehat{F}(t)=\sum_{j\geq0}c_{j+1}t^j/j!$ 在原点附近收敛，对每个充分小的固定角 $d>0$ 可沿 $e^{id}[0,\infty)$ 解析延拓，并且}
+{Let $F=\sum_{j\geq 0}c_j v^j$. Suppose that $\widehat{F}(t)=\sum_{j\geq0}c_{j+1}t^j/j!$ converges near zero, continues analytically along $e^{id}[0,\infty)$ for each sufficiently small fixed $d>0$, and that}
+\begin{equation}\label{eq:upper}
+    c_0+\lim_{L\to\infty}\int_0^L e^{-e^{id}u/v}\widehat{F}(e^{id}u)e^{id}\,du
+\end{equation}
+\bi{在相应的 $0<v<\varepsilon_d$ 上给出同一函数芽，就称其为上侧 Borel 和 $\mathcal{S}_+F$。在更大的正 $v$ 处取此芽沿正轴的逐点全纯延拓。}
+{gives the same germ on the respective intervals $0<v<\varepsilon_d$. We call this the upper lateral Borel sum $\mathcal{S}_+F$. At larger positive $v$ we use its continuation by local holomorphic functions along the positive axis.}
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+\bi{对每个整数 $n\geq0$，\eqref{eq:path} 的 $\mathcal{S}_+F_n$ 存在，且在 $0<v<(2\log 2)^{-1}$ 上无奇点延拓。定义~\ref{def:upper} 中每个 $0<d<\pi/2$ 都适用。令 $C_n(B)=\nu(B)^{2n}\mathcal{S}_+F_n(v(B))$。则对每个 $B>0$，}
+{For every integer $n\geq0$, the upper sum $\mathcal{S}_+F_n$ of \eqref{eq:path} exists and continues without singularities throughout $0<v<(2\log 2)^{-1}$. The integral in Definition~\ref{def:upper} gives this germ for every $0<d<\pi/2$. Put $C_n(B)=\nu(B)^{2n}\mathcal{S}_+F_n(v(B))$. Then for every $B>0$,}
+\begin{equation}\label{eq:main}
+    \sum_{n\geq0}|C_n(B)|<\infty,\qquad
+    \boxed{\displaystyle\widehat{E}(B)=-2i\nu(B)+\sum_{n\geq0}C_n(B)} .
+\end{equation}
+\bi{取 \eqref{secx:constant} 中与 $B,n,N$ 无关的常数 $M$，则对 $n,N\geq0$ 有}
+{With the constant $M$ of \eqref{secx:constant}, independent of $B,n,N$, we have for $n,N\geq0$}
+\begin{equation}\label{eq:error}
+    |C_n(B)|\leq M e^{-4Bn/5},\qquad
+    \sum_{n>N}|C_n(B)|\leq
+    \frac{M e^{-4B(N+1)/5}}{\sqrt{1-e^{-8B/5}}}.
+\end{equation}
+\end{theorem}
+
+\bi{式 \eqref{eq:main} 是复数等式，左端的实性使虚部消去成为推论。估计 \eqref{eq:error} 特别给出任意 $B\geq B_0>0$ 上的正规收敛。证明分两条线展开。第~\ref{sec:kernel}--\ref{sec:sector}~节只从形式数据建立求和及其界。第~\ref{sec:physical}~节从 \eqref{eq:bethe} 出发，将两条线在同一个倾斜轮廓上接合。}
+{Equation \eqref{eq:main} is a complex identity. The reality of its left side makes cancellation of the imaginary parts a consequence. Bound \eqref{eq:error} gives normal convergence on every half-line $B\geq B_0>0$. The proof has two independent starting points. Sections~\ref{sec:kernel}--\ref{sec:sector} construct the sum and its bounds from the formal data. Section~\ref{sec:physical} starts from \eqref{eq:bethe} and identifies the two functions on the same tilted contour.}

@@ -1,0 +1,125 @@
+\usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=27mm,headheight=25pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{STIXTwoText-Regular.otf}[
+    BoldFont=STIXTwoText-Bold.otf,ItalicFont=STIXTwoText-Italic.otf,
+    BoldItalicFont=STIXTwoText-BoldItalic.otf,Ligatures=TeX]
+\setsansfont{LibertinusSans-Regular.otf}[
+    BoldFont=LibertinusSans-Bold.otf,ItalicFont=LibertinusSans-Italic.otf]
+\ifChinese
+    \usepackage{xeCJK}
+    \setCJKmainfont{FandolSong-Regular.otf}[
+        BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,
+        BoldItalicFont=FandolHei-Bold.otf,Script=Default]
+    \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf,Script=Default]
+    \xeCJKsetup{PunctStyle=kaiming,CheckSingle=true}
+    \linespread{1.21}
+    \renewcommand{\refname}{参考文献}
+\else
+    \linespread{1.045}
+\fi
+\ifBrief
+    \ifChinese\linespread{1.13}\else\linespread{1.03}\fi
+\fi
+\newcommand{\bi}[2]{\ifChinese#1\else#2\fi}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{STIXTwoMath-Regular.otf}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{142F44}
+\definecolor{link}{HTML}{12605B}
+\definecolor{slate}{HTML}{465B69}
+\definecolor{rulecolour}{HTML}{B7C5C8}
+\usepackage{titlesec,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered=true,colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\newcommand{\TitleText}{\bi{O(4) 非线性 σ 模型有限密度基态能量的精确 Borel 重构}{Exact Borel reconstruction of the finite-density ground-state energy in the O(4) sigma model}}
+\newcommand{\ShortText}{\bi{O(4) 模型基态能量的 Borel 重构}{Borel reconstruction of the O(4) ground-state energy}}
+\newcommand{\BriefText}{\bi{重要性说明}{Significance statement}}
+\ifBrief
+    \hypersetup{pdftitle={\BriefText\space · \TitleText}}
+\else
+    \hypersetup{pdftitle={\TitleText}}
+\fi
+\hypersetup{pdfauthor={},pdfsubject={\bi{可积场论与渐近分析}{Integrable field theory and asymptotic analysis}},pdfkeywords={},pdfcreator={XeLaTeX}}
+\ifChinese\hypersetup{pdflang=zh-CN}\else\hypersetup{pdflang=en}\fi
+\IfFileExists{yurie-thm.sty}{\usepackage{yurie-thm}}{
+    \usepackage{amsthm}
+    \newtheorem{definition}{Definition}[section]
+    \newtheorem{lemma}[definition]{Lemma}
+    \newtheorem{theorem}[definition]{Theorem}
+    \newtheorem{statement}[definition]{Statement}
+    \theoremstyle{remark}
+    \newtheorem*{remark}{Remark}
+    \newtheorem*{fact}{Fact}
+}
+\ifdefined\derivation\else
+    \newenvironment{derivation}[1][Derivation]{\begin{proof}[#1]}{\end{proof}}
+\fi
+\ifChinese
+    \patchcmd{\lemma}{{Lemma}}{{引理}}{}{\PackageError{paper}{Lemma heading}{}}
+    \patchcmd{\theorem}{{Theorem}}{{定理}}{}{\PackageError{paper}{Theorem heading}{}}
+    \patchcmd{\remark}{{Remark}}{{注}}{}{\PackageError{paper}{Remark heading}{}}
+    \patchcmd{\definition}{{Definition}}{{定义}}{}{\PackageError{paper}{Definition heading}{}}
+    \patchcmd{\fact}{{Fact}}{{事实}}{}{\PackageError{paper}{Fact heading}{}}
+    \patchcmd{\statement}{{Statement}}{{命题}}{}{\PackageError{paper}{Statement heading}{}}
+    \renewcommand{\proofname}{证明}
+\fi
+\makeatletter
+\renewcommand{\proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+    \topsep=3pt plus 2pt\relax
+    \trivlist\item[\hskip\labelsep{\bfseries\color{ink}#1\ifChinese 。\else\@addpunct{.}\fi}]\ignorespaces}
+\makeatother
+\newcommand{\claimspace}{\par\addvspace{5pt}}
+\AddToHook{env/lemma/before}{\claimspace}
+\AddToHook{env/theorem/before}{\claimspace}
+\AddToHook{env/remark/before}{\claimspace}
+\AddToHook{env/definition/before}{\claimspace}
+\numberwithin{equation}{section}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.5ex plus 0.5ex minus 0.2ex}{0.85ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus 0.4ex minus 0.2ex}{0.65ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.8pt plus 0.8pt minus 0.4pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\fboxsep}{5pt}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=5000
+\clubpenalty=5000
+\AtBeginDocument{
+    \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+    \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+    \setlength{\abovedisplayshortskip}{3pt plus 1pt}
+    \setlength{\belowdisplayshortskip}{5pt plus 1pt}
+    \setlength{\jot}{4pt}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}\ShortText}
+\fancyhead[R]{\small\sffamily\color{slate}\ifBrief\BriefText\else\bi{数学物理}{Mathematical physics}\fi}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolour}\leaders\hrule height 0.4pt\hfill}}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\color{slate}\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\newcommand{\paperheading}{
+    \thispagestyle{opening}
+    \begingroup
+    \ifBrief
+        {\sffamily\bfseries\color{link}\large\BriefText\par}
+        \vspace{0.7ex}
+    \fi
+    \raggedright\color{ink}\bfseries
+    \ifChinese
+        \fontsize{21}{25}\selectfont
+        $O(4)$ 非线性 $\sigma$ 模型有限密度\\基态能量的精确 Borel 重构\par
+    \else
+        \fontsize{19.3}{23.5}\selectfont
+        Exact Borel reconstruction of the finite-density\\ground-state energy in the $O(4)$ sigma model\par
+    \fi
+    \endgroup
+    \vspace{0.65ex}
+    {\color{link}\hrule height 0.8pt}
+    \vspace{1.3ex}
+}

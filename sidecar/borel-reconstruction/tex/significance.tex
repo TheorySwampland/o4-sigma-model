@@ -1,0 +1,75 @@
+\paperheading
+
+\bi{即使某个微扰展开的所有系数都已知，给答案加上 $e^{-1/v}$ 也不会改变其中任何一项。在二维 $O(4)$ 模型中，这种差别有明确的物理尺度。费米快度为 $B$ 时，若 $v=(2B+2\log 2)^{-1}$，则 $e^{-1/v}=e^{-2B}/4$。当 $B$ 变小时，这些在弱耦合处难以察觉的项就不能忽略了。}
+{Even if every perturbative coefficient is known, adding $e^{-1/v}$ to an answer leaves them all unchanged. In the two-dimensional $O(4)$ model this ambiguity has a concrete physical scale. For Fermi rapidity $B$ and $v=(2B+2\log 2)^{-1}$ one has $e^{-1/v}=e^{-2B}/4$. Contributions that are invisible to perturbation theory become important at small $B$.}
+
+\section*{\bi{已知的展开要重构什么}{What the expansion must recover}}
+
+\bi{有限密度基态能量有一个独立的定义。令 $\chi_B$ 满足下列有限区间 Bethe 方程，核 $K$ 的 Fourier 乘子为 $2/(1+e^{\pi|\omega|})$。取质量为单位，}
+{The finite-density ground-state energy has an independent definition. Let $\chi_B$ solve the following finite-interval Bethe equation with Fourier multiplier $2/(1+e^{\pi|\omega|})$ for $K$. In units of the mass,}
+\begin{equation*}
+    \begin{aligned}
+        \chi_B(x)-\int_{-B}^B K(x-y)\chi_B(y)\,dy&=\cosh x
+        \qquad (|x|\leq B),\\
+        \widehat{E}(B)&=\frac{16e^{-2B}}{2\pi}\int_{-B}^B\chi_B(x)\cosh x\,dx .
+    \end{aligned}
+\end{equation*}
+
+\bi{Bajnok、Balog 与 Vona（BBV）已给出以指数小量为权的扇区展开、每个扇区的形式系数以及 Stokes 常数 \cite{early,full}。他们在 $B=0.1$ 处将重求和结果与积分方程直接比较，并在 $B=0.01$ 处考察了系数的衰减。BBV 在 \cite{full} 式 (88) 后及第 9 节明确说明，逐扇区求和得到物理值仍是一项假设。}
+{Bajnok, Balog and Vona (BBV) gave the exponentially weighted sectors, the formal coefficients within each sector and the Stokes constants \cite{early,full}. They compared resummation directly with the integral equation at $B=0.1$ and examined coefficient decay at $B=0.01$. After (88) and in Section 9 of \cite{full}, they identify recovery of the physical value by sectorwise summation as an assumption.}
+
+\section*{\bi{全区间的结论}{The result on the full interval}}
+
+\bi{论文证明这项假设对上述能量成立。令 $F_n$ 为 BBV 的形式扇区。基由 \cite[式 (57)、(59)]{full} 逐阶固定，扇区 $n$ 包括节点标号之和为 $n$ 的每一条有序路径。对每个固定 $n$，从任一 $0<d<\pi/2$ 的上侧射线作 Borel--Laplace 积分，在充分小的正 $v$ 上得到同一函数芽。允许初始区间随 $d$ 而变。该芽可无奇点地延拓到 $0<v<(2\log2)^{-1}$。对每个 $B>0$ 都有}
+{The paper proves this assumption for the energy above. Let $F_n$ denote the BBV sectors, with basis fixed order by order by \cite[(57), (59)]{full}. Sector $n$ contains every ordered path whose node labels sum to $n$. For each fixed $n$, Borel--Laplace integration on any upper ray $0<d<\pi/2$ gives the same germ at small positive $v$. The initial interval may depend on $d$. The germ continues without singularities through $0<v<(2\log2)^{-1}$. For every $B>0$,}
+\begin{equation*}
+    \boxed{\displaystyle
+    \widehat{E}(B)=-2i e^{-2B}+
+    \sum_{n=0}^{\infty} e^{-4Bn}\mathcal{S}_+F_n(v(B)) } .
+\end{equation*}
+\bi{级数逐扇区绝对收敛。等式在复数域内成立，故整个扇区和的虚部恰为 $2e^{-2B}$。这个值由能量投影中的留数决定。证明没有借助实性来调整任何参数。}
+{The series converges absolutely in sector order. The equality holds over the complex numbers, so the imaginary part of the sector sum is exactly $2e^{-2B}$. A residue in the energy projection fixes this value. No parameter is adjusted to impose reality.}
+
+\newpage
+
+\section*{\bi{从形式路径到可控的误差}{From formal paths to a controlled error}}
+
+\bi{在总阶 $n=3$ 处，路径为 $(3)$、$(1,2)$、$(2,1)$ 和 $(1,1,1)$。它们在算子的 Neumann 级数里分属三个不同的长度。即使按长度求和收敛，也仍须证明可以按物理指数 $e^{-4Bn}$ 重新分组。固定微扰阶考察系数的收敛性，也没有直接控制重求和后的尾项 \cite{partial}。}
+{At total order $n=3$ the paths are $(3)$, $(1,2)$, $(2,1)$ and $(1,1,1)$. They occur at three different lengths in an operator Neumann series. Even convergence by length leaves open whether one can regroup by the physical exponential $e^{-4Bn}$. Convergence of coefficients at a fixed perturbative order also gives no direct control of the resummed tail \cite{partial}.}
+
+\bi{论文把轮廓方程写成半轴上的 Hankel 算子方程。Gamma 商在虚轴上的值落在单位圆的四分之一圆弧上。这一相角限制给出一致的逆算子界，并证明留数之间的传递算子范数至多为 $1/\sqrt{2}$。在标号 $\ell$ 的节点附上 $\lambda^{2\ell}$，上述四条路径就都贡献于 $\lambda^6$。三圆定理将生成函数的控制范围扩到 $|\lambda|\leq e^{2B/5}$。由 Parseval 等式，截断到总阶 $N$ 后有}
+{The paper factors the contour equation through a Hankel operator on a half-line. A gamma quotient on the imaginary axis lies on one quarter of the unit circle. The phase constraint gives a uniform bound on the inverse. It also bounds the norm of the transfer operator between residues by $1/\sqrt{2}$. Marking a node $\ell$ by $\lambda^{2\ell}$ puts all four paths above in the coefficient of $\lambda^6$. The three-circles theorem extends control of the generating function to $|\lambda|\leq e^{2B/5}$. Parseval's identity then bounds the tail after total order $N$ by}
+\begin{equation*}
+    \sum_{n>N}e^{-4Bn}|\mathcal{S}_+F_n(v(B))|
+    \leq \frac{M e^{-4B(N+1)/5}}{\sqrt{1-e^{-8B/5}}}
+    \qquad (N\geq0),
+\end{equation*}
+\bi{其中 $M$ 与 $B,N$ 无关。因此只要给出正的下界 $B_0$，就能在所有 $B\geq B_0$ 上一致控制余项。当 $B\downarrow0$ 时这个估计退化。}
+{with $M$ independent of $B,N$. The estimate is uniform for all $B\geq B_0$ once a positive lower bound $B_0$ is fixed. It deteriorates as $B\downarrow0$.}
+
+\section*{\bi{为什么极限就是基态能量}{Why the limit is the energy}}
+
+\bi{首先，复尺度方程给出逐阶一致的阶乘余项界，因而将上侧积分与指定的形式系数联系起来。随后从独立的 $\chi_B$ 出发，利用全直线方程的总积分消去零频奇性。两次 Cauchy 投影分别给出求解方程和能量。源极点在前者中抵消，在后者中留下体项。最终两个构造满足同一个可逆方程，因而排除了额外的、在弱耦合处不可见的修正。}
+{First, uniform factorial remainder estimates for a complex scaling of the equation identify the upper integrals with the prescribed formal coefficients. Starting independently from $\chi_B$, integration of the whole-line equation cancels the zero-frequency singularity. Two Cauchy projections recover the equation for the unknown and the energy. The source pole cancels in the former and leaves the bulk term in the latter. Both constructions lead to the same invertible system, ruling out an extra correction invisible at weak coupling.}
+
+\bi{结论限于这个由 Bethe 方程定义的 $O(4)$ 可观测量，不包括 $B=0$、普遍的复苏原理或连续场论的构造。部分 Lean 证明覆盖两个定义方程的存在唯一性和逐扇区 Borel 芽。全区间重构及定量界由解析推导给出，完整定理尚未通过机器核验。}
+{The result is specific to this Bethe-defined $O(4)$ observable. It leaves out $B=0$, a universal resurgence principle and construction of the continuum theory. Partial Lean proofs cover existence and uniqueness for both defining equations and the Borel germ of each sector. Full-interval reconstruction and the quantitative bound are analytic results. The full theorem has not been machine verified.}
+
+\begingroup
+\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{early}
+Z.~Bajnok, J.~Balog and I.~Vona.
+\href{https://doi.org/10.1016/j.physletb.2023.138075}{The full analytic trans-series in integrable field theories}.
+\emph{Phys. Lett. B} \textbf{844} (2023), 138075.
+\bibitem{full}
+Z.~Bajnok, J.~Balog and I.~Vona.
+\href{https://arxiv.org/abs/2501.16435v2}{The complete trans-series for conserved charges in integrable field theories}.
+\emph{Ann. Phys.} \textbf{481} (2025), 170152. arXiv:2501.16435v2.
+\bibitem{partial}
+M.~Mariño, R.~Miravitllas and T.~Reis.
+\href{https://arxiv.org/abs/2302.08363v3}{On the structure of trans-series in quantum field theory}.
+\emph{SIGMA} \textbf{21} (2025), 065.
+\end{thebibliography}
+\endgroup
