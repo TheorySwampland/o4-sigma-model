@@ -19,9 +19,9 @@ $$
 \widehat{E}(B)=-2i e^{-2B}+\sum_{n\geq0} e^{-4Bn}\mathcal{S}_+ F_n(v(B)),\qquad B>0.
 $$
 
-The series converges absolutely in total sector order. Equation (5.7) gives the constant in the tail estimate (1.9). The proof is submitted for independent mathematical review. The Lean results are partial and conditional where indicated. No full-statement Comparator acceptance is claimed.
+The series converges absolutely in total sector order. Equation (5.7) gives the constant in the tail estimate (1.9). The proof is submitted for independent mathematical review. The [real-frequency energy projection](lean/audit/Physical.txt) is proved in Lean for every positive rapidity. Rotation to the upper contour and full reconstruction rely on the analytic proof. No full-statement Comparator acceptance is claimed.
 
-定理 1.3 以独立定义的 Bethe 能量和 BBV 的逐阶形式基为起点。对每个固定扇区，所有上侧锐角射线在相应的正耦合初段给出同一解析芽。延拓到整个物理开区间后，逐扇区绝对求和得到上式的复数等式。式 (1.9) 给出总阶尾界，常数见式 (5.7)。结论不包含 $B=0$。本稿供独立数学审阅，Lean 的实际覆盖范围另列，整题没有 Comparator 验收结论。
+定理 1.3 以独立定义的 Bethe 能量和 BBV 的逐阶形式基为起点。对每个固定扇区，所有上侧锐角射线在相应的正耦合初段给出同一解析芽。延拓到整个物理开区间后，逐扇区绝对求和得到上式的复数等式。式 (1.9) 给出总阶尾界，常数见式 (5.7)。结论不包含 $B=0$。本稿供独立数学审阅，Lean 已覆盖任意正快度下独立能量的实频投影。转入上侧轮廓及完整重构仍依赖解析证明，整题没有 Comparator 验收结论。
 
 ## Reading guide · 阅读入口
 

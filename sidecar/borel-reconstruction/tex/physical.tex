@@ -81,14 +81,18 @@
     U(z)=\frac{1}{1-z}-Q(z),\qquad
     Z(z)=Y(z)-\frac{1}{1+z}.
 \end{equation*}
-\bi{由引理~\ref{lem:edge}，$U,Z$ 在右半平面全纯，在边界连续，且在无穷远一致为 $O_B(|z|^{-1})$。$U$ 在 $1$ 处取可去延拓值。于是虚轴上的等式为 $D(z)=Z(z)+U(-z)$。}
-{By Lemma~\ref{lem:edge}, $U,Z$ are holomorphic in the right half-plane, continuous up to the boundary and uniformly $O_B(|z|^{-1})$ at infinity. We take the removable value of $U$ at $1$. The identity on the imaginary axis is now $D(z)=Z(z)+U(-z)$.}
+\bi{由引理~\ref{lem:edge}，$U,Z$ 在右半平面全纯，在边界连续，且在无穷远一致为 $O_B(|z|^{-1})$。$U$ 在 $1$ 处取可去延拓值。取 $D(0)=0$ 后，虚轴上的等式为 $D(z)=Z(z)+U(-z)$。}
+{By Lemma~\ref{lem:edge}, $U,Z$ are holomorphic in the right half-plane, continuous up to the boundary and uniformly $O_B(|z|^{-1})$ at infinity. We take the removable value of $U$ at $1$. With $D(0)=0$ the identity on the imaginary axis is $D(z)=Z(z)+U(-z)$.}
+
+\bi{特别地，$U$ 和 $Y$ 属于右半平面的 Hardy 空间 $H^2$。对 $f=U,Y$ 和 $\eta\geq0$，有 $|f(\eta+i\omega)|\leq C_B/(1+|\omega|)$。该界给出各竖线上的一致平方可积性，并由控制收敛得到 $\eta\downarrow0$ 时的 $L^2$ 边值。}
+{In particular, $U$ and $Y$ belong to the Hardy space $H^2$ of the right half-plane. For $f=U,Y$ and $\eta\geq0$ we have $|f(\eta+i\omega)|\leq C_B/(1+|\omega|)$. This gives uniform square integrability on vertical lines and, by dominated convergence, the $L^2$ boundary values as $\eta\downarrow0$.}
 
 \begin{lemma}\label{lem:projection}
 \bi{对 $\operatorname{Re}\kappa>0$ 置 $h_\kappa(z)=1/(\kappa+z)$，另置 $h_{\mathrm{E}}(z)=1/(1-z)$。定义}
 {For $\operatorname{Re}\kappa>0$ put $h_\kappa(z)=1/(\kappa+z)$ and set $h_{\mathrm{E}}(z)=1/(1-z)$. Define}
 \begin{equation*}
     I[h]=\frac{1}{2\pi i}\int_{-i\infty}^{i\infty} D(z)h(z)\,dz
+        =\int_{\mathbb{R}}D(-i\omega)h(-i\omega)\,\frac{d\omega}{2\pi}
 \end{equation*}
 \bi{则两个测试函数对应的积分都绝对收敛，且}
 {for these two test functions. Both integrals converge absolutely, and}
