@@ -11,5 +11,28 @@
 \bi{按固定微扰阶 $j$ 形成的部分级数 $\sum_n([v^j]F_n)z^n$ 与定理~\ref{thm:main} 控制的级数有不同的求和次序，参见 \cite[第 2、6 节]{MMR}。我们的估计没有确定部分级数的精确收敛半径或系数的逆平方渐近。Ricci 的 Mellin--Barnes 构造 \cite[第 9 节]{Ricci} 讨论的是 \cite[附录 G]{BBV22} 的可解简化模型。此处的证明使用 \eqref{eq:bethe} 特有的乘子，特别是 \eqref{eq:quadrant} 的圆弧约束。}
 {The partial series $\sum_n([v^j]F_n)z^n$ at fixed perturbative order $j$ involve a different order of summation from the one controlled in Theorem~\ref{thm:main}, as discussed in \cite[Sections 2 and 6]{MMR}. Our estimates leave their exact radii of convergence and the proposed inverse-square coefficient asymptotics undetermined. The Mellin--Barnes construction of Ricci \cite[Section 9]{Ricci} treats the solvable toy model of \cite[Appendix G]{BBV22}. The present proof uses the particular multiplier in \eqref{eq:bethe}, especially the arc constraint \eqref{eq:quadrant}.}
 
-\bi{定理只涉及由 \eqref{eq:bethe} 定义的这个能量。它保留指定的非微扰数据，不涉及 $B=0$ 的扇区和、所有 $O(N)$ 模型的复苏原理或从连续场论构造导出 Bethe 方程的问题。已有 Lean 证明覆盖两个定义方程的存在唯一性、各扇区的 Borel 芽、零频消去、Hardy 边值及 \eqref{eq:project} 的两条实频投影。由 \eqref{eq:rotate} 进入上侧轮廓、全区间重构及定量尾界仍由本文的解析证明给出。完整定理尚未通过机器核验。}
-{The theorem concerns this single energy defined by \eqref{eq:bethe}. It retains the prescribed nonperturbative data. It makes no assertion about the sector sum at $B=0$, a resurgence principle for all $O(N)$ models or a derivation of the Bethe equation from a continuum field construction. Lean proofs cover existence and uniqueness for both defining equations, each sector's Borel germ, cancellation at zero frequency, Hardy boundary values and both real-frequency projections in \eqref{eq:project}. The rotation in \eqref{eq:rotate}, reconstruction on the full interval and quantitative tail bound rely on the analytic proof given here. The full theorem has not been machine verified.}
+\bi{定理只涉及由 \eqref{eq:bethe} 定义的这个能量。它保留指定的非微扰数据，不涉及 $B=0$ 的扇区和、所有 $O(N)$ 模型的复苏原理或从连续场论构造导出 Bethe 方程的问题。}
+{The theorem concerns the single energy defined by \eqref{eq:bethe}. It retains the prescribed nonperturbative data. It makes no assertion about the sector sum at $B=0$, a resurgence principle for all $O(N)$ models or a derivation of the Bethe equation from a continuum field construction.}
+
+\subsection{\bi{形式化所证的命题}{The formal statement proved in Lean}}
+
+\bi{随附的 Lean 证明给出了问题 62 \cite{Atlas} 的完整结论。先固定一个满足 \eqref{eq:formal} 的基和一族满足定义~\ref{def:upper} 的上侧和，再对每个 $B>0$ 证明 \eqref{eq:bethe} 有解，且 \eqref{eq:main} 成立。密度、轮廓方程的可逆性和扇区可和性都无须额外假设。}
+{The accompanying Lean proof establishes the full conclusion of Problem 62 \cite{Atlas}. It fixes one basis satisfying \eqref{eq:formal} and one family of upper sums as in Definition~\ref{def:upper}. It then proves, for every $B>0$, existence of a density solving \eqref{eq:bethe} and both assertions of \eqref{eq:main}. No extra hypothesis on the density, invertibility of the contour equation or summability of the sectors is required.}
+
+\bi{形式证明对 \eqref{eq:boundary} 作另一种投影。令 $\mathcal{N}$ 把半轴函数零延拓后取负号 Fourier 变换，频率测度为 $d\omega/(2\pi)$。记 $p_0(\omega)=(1-i\omega)^{-1}$，$\mathcal{Y}(\omega)=Y(-i\omega)$，并定义自伴的加权反射算子}
+{The formal proof uses a different projection of \eqref{eq:boundary}. Let $\mathcal{N}$ take the negative-sign Fourier transform of a half-line function extended by zero, with frequency measure $d\omega/(2\pi)$. Write $p_0(\omega)=(1-i\omega)^{-1}$ and $\mathcal{Y}(\omega)=Y(-i\omega)$. Define the self-adjoint weighted reflection}
+\begin{equation*}
+    (J_B f)(\omega)=e^{2iB\omega}\frac{g(i\omega)}{g(-i\omega)}f(-\omega)
+    \qquad (\omega\ne 0).
+\end{equation*}
+\bi{由 Hardy 边值的半轴表示，$U(i\omega)=(\mathcal{N}x)(\omega)$，且 $\mathcal{N}^*p_0=\mathcal{N}^*\mathcal{Y}=0$。于是 $\mathcal{Y}=(I+J_B)(p_0-\mathcal{N}x)$。记 $W_B=\mathcal{N}^*J_Bp_0$，$j_B=\langle p_0,J_Bp_0\rangle$。对等式两边分别施加 $\mathcal{N}^*$ 和 $\langle p_0,\cdot\rangle$，用 $\|p_0\|^2=1/2$ 及 $\langle p_0,\mathcal{Y}\rangle=Y(1)$ 得}
+{The half-line representation of the Hardy traces gives $U(i\omega)=(\mathcal{N}x)(\omega)$ and $\mathcal{N}^*p_0=\mathcal{N}^*\mathcal{Y}=0$. Thus $\mathcal{Y}=(I+J_B)(p_0-\mathcal{N}x)$. Put $W_B=\mathcal{N}^*J_Bp_0$ and $j_B=\langle p_0,J_Bp_0\rangle$. Apply $\mathcal{N}^*$ and $\langle p_0,\cdot\rangle$ in turn, using $\|p_0\|^2=1/2$ and $\langle p_0,\mathcal{Y}\rangle=Y(1)$, to obtain}
+\begin{equation}\label{eq:compression}
+    (I+\mathcal{N}^*J_B\mathcal{N})x=W_B,\qquad
+    \widehat{E}(B)=1+2j_B-2\langle W_B,x\rangle .
+\end{equation}
+\bi{对指数函数测试并旋转轮廓，便可把 $\mathcal{N}^*J_B\mathcal{N}$ 识别为第~\ref{sec:operator}~节的 $X_B$。核、源向量和标量项的轮廓积分依次含有 $(1-z)^{-k}$，$k=0,1,2$。因 $R'(1)=-1$，仅最后一项在 $1$ 处留下留数 $-e^{-2B}$，与 \eqref{eq:rotate} 的能量投影一致。}
+{Testing on exponentials and rotating contours identifies $\mathcal{N}^*J_B\mathcal{N}$ with $X_B$ of Section~\ref{sec:operator}. The integrals for the kernel, source vector and scalar contain the factors $(1-z)^{-k}$ for $k=0,1,2$, respectively. Since $R'(1)=-1$, only the last has a residue at $1$, namely $-e^{-2B}$, in agreement with the energy projection in \eqref{eq:rotate}.}
+
+\bi{原题只要求所有充分小的上侧方向给出同一个芽。本文还证明每个 $0<d<\pi/2$ 都适用，并给出一致收缩界 \eqref{op:strict} 和显式尾界 \eqref{eq:error}。这三项加强不在比较的声明中。随附记录显示，Comparator 在 macOS 上以无沙箱方式读取预先分别导出的题面和解答。声明比较、公理检查和 Lean 默认内核均通过。该次比较跳过了依赖解析、构建和导出。}
+{The problem requires a common germ for all sufficiently small upper directions. The paper also treats every $0<d<\pi/2$ and gives the uniform contraction bound \eqref{op:strict} and the explicit tail bound \eqref{eq:error}. These refinements lie outside the statement compared. The recorded Comparator run on macOS used separate precomputed exports of the problem and solution with sandboxing disabled. Statement comparison, axiom checking and the default Lean kernel all succeeded. That run skipped dependency resolution, builds and exports.}

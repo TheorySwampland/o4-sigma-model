@@ -1,74 +1,92 @@
 # Proof map · 证明映射
 
-The paper's main result is **Theorem 1.3**, equations (1.8)–(1.9). Both languages use the same equation and theorem numbers. The mathematical proof stands on its own. The accompanying Lean development is partial. There is no Comparator acceptance of the complete statement `exact_borel_reconstruction`.
+**Theorem 1.3, equation (1.8)** is the full reconstruction requested in *Theoretical Physics Research Atlas*, Problem 62. The [statement](input/atlas/lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Challenge.lean#L11), [definition](lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Definition.lean), [solution](lean/Solution.lean#L112) and [printed type](lean/audit/Final.txt#L287) are included. The [recorded comparison](lean/audit/Comparator.json) accepted this single theorem. The [verification note](lean/README.md) distinguishes the original checks from later inspection of the files.
 
-**主结果为定理 1.3，式 (1.8)–(1.9)。** 中英文公式与引理共用编号。论文的解析证明独立于 Lean。随附的形式化只覆盖下列环节，整题 `exact_borel_reconstruction` 没有 Comparator 验收结论。
+**定理 1.3 的式 (1.8) 对应第 62 题的完整重构。** [原题](input/atlas/lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Challenge.lean#L11)与[解答](lean/Solution.lean#L112)的声明相同。原 Comparator 接受的目标只有 `ResearchAtlas.Atlas0062O4ExactBorelReconstruction.exact_borel_reconstruction`。下列对应区分目标本身、另有编译及公理记录的引理、正文的解析加强。两种语言共用公式编号。
 
-## Reading order · 审阅顺序
+## Quantifiers · 量词
 
-| Paper | Mathematical content | Lean evidence and limit |
-| --- | --- | --- |
-| [§1](tex/opening.tex), Lemma 1.1 | The interval operator has a strict norm bound for every $B>0$. The solution is unique. | [Bethe.Density](lean/O4/Bethe/Density.lean), `existsUnique_rapidityDensity`, [Object](lean/audit/Object.txt). [Decay](lean/O4/Bethe/Decay.lean) gives kernel mass and bounds. [Exterior](lean/O4/Bethe/Exterior.lean) also treats kernel and convolution regularity. |
-| [§1](tex/opening.tex), (1.3)–(1.6) and [§3](tex/local.tex), Lemma 3.1 | BBV (57), (59) in real weighted $L^2$. Leading inverse, order-by-order uniqueness and moments. | [Carleman.Basis](lean/O4/Carleman/Basis.lean), `existsUnique_perturbativeBasis`. [Entry](lean/O4/Carleman/Entry.lean), `basisEntry_succ_complex`. [Damping](lean/O4/Carleman/Damping.lean) gives `rotated_inverse_bound` for a symmetric contraction with real-part and angular bounds on the scale. [AnalyticLp](lean/O4/Carleman/AnalyticLp.lean) requires a local majorant. |
-| [§2](tex/kernel.tex), Lemma 2.1 | Factor normalization, the germ of $4^zR(z)$, all positive even residues and $R'(1)=-1$. | [Germ](lean/O4/Gamma/Germ.lean), [Factor](lean/O4/Gamma/Factor.lean), [Pole](lean/O4/Gamma/Pole.lean), [Diagonal](lean/O4/Gamma/Diagonal.lean). `diagonal_bulk` is a scalar identity given the form of the diagonal terms. It does not derive the physical projection. |
-| [§2](tex/kernel.tex), (2.5) and [§3](tex/local.tex), kernel estimate | The quadrant bound for $R(it)$, uniform bounds on closed upper subsectors and the all-order scalar Taylor remainder. | [Phase](lean/O4/Gamma/Phase.lean), `norm_gammaRatio_sub_center_le`. [Sector](lean/O4/Gamma/Sector.lean), `gammaRatio_bound_upper` and `complexKernelGerm_remainder_upper`. [HalfPlane](lean/O4/Gamma/HalfPlane.lean) also bounds the reciprocal factors. Selected types and axioms are in [Growth](lean/audit/Growth.txt). |
-| [§3](tex/local.tex), Lemmas 3.2–3.3 | Factorial estimates, a common analytic germ on upper rays and the correctly normalized Laplace integral. | [Coefficient](lean/O4/Borel/Coefficient.lean), `factorialBound_sector` and `sector_borel_germ` prove the local analytic derivative germ for each sector without extra hypotheses. [Upper](lean/O4/Borel/Upper.lean), `sector_isUpperSum`, assumes `HasUpperGevrey` on every basis entry. [Angle](lean/O4/Borel/Angle.lean), `HasConeExpansion.upper`, assumes the cone estimates, real matching and analyticity on the physical interval. |
-| [§2](tex/kernel.tex), Lemma 2.2 and [§4](tex/operator.tex), (4.5)–(4.12) | The gamma phase bounds the Hankel form, the inverse and the weighted matrix. In particular $V_BV_B^*\leq I+X_B$ and $\lVert T_B\rVert\leq1/\sqrt{2}$. | [Dissipative](lean/O4/Sector/Dissipative.lean), `transfer_pythagoras` and `transfer_norm_lt_one`, prove abstract statements given self-adjointness and a positive lower bound. The passage from the phase bound to the physical operator inequalities and their numerical constants is proved in the paper. [Compression](lean/O4/Hankel/Compression.lean) and [Gap](lean/O4/Sector/Gap.lean) are alternative conditional criteria. |
-| [§5](tex/sector.tex), Lemma 5.1 and (5.7)–(5.10) | Absolute convergence by total sector order. The three-circles and Parseval estimates give an explicit uniform constant and a tail bound. | [Object](lean/audit/Object.txt) records `Sector.sum_of_transfer` and `Sector.sum_of_solution` under the displayed transfer, endpoint and solution hypotheses. They use weighted sequences. The quantitative rate $4/5$ and its tail bound have no Lean certificate here. |
-| [§6](tex/physical.tex), (6.1)–(6.3) | Full-line equation, cancellation at zero frequency and normalization $2Y(1)=\widehat{E}(B)$. | [Exterior](lean/O4/Bethe/Exterior.lean) gives `integral_exterior`, `zero_frequency` and `bracket_zero`. [Physical](lean/O4/Bethe/Physical.lean) gives `scaledExterior_zero` and `normalizedDensity_one`. |
-| [§6](tex/physical.tex), (6.4)–(6.6) | Hardy boundary values, real-frequency splitting and the two projections of the actual Bethe solution. | [Physical](lean/O4/Bethe/Physical.lean) and [Boundary](lean/O4/Bethe/Boundary.lean), with [types and axioms](lean/audit/Physical.txt). The code uses fractional moments and a Hölder estimate for the exterior transform. The sharper logarithmic estimate displayed in (6.4) is a paper argument. |
-| [§6](tex/physical.tex), (6.7)–(6.12) | Rotation to the tilted ray, ordinary and coincident residues, and the identification of the energy with the sum. | [Reconstruction](lean/O4/Sector/Reconstruction.lean), `Sector.reconstruction`, is a conditional reduction to a compressed scalar. It assumes the gap, mode bounds, column identities and source and diagonal corrections. The real-frequency calculation alone does not give the contour or the full sector identity. |
-
-## Physical projection · 实频投影
-
-In the notation of (6.2)–(6.6), `scaledExterior` is $F_{\mathrm{ext}}$, `normalizedDensity` is $Y$, `physicalQ` agrees with $Q$ off $1$, and `regularQ` is $-U$, including the removable value at $1$. With $z=-i\omega$, `boundaryTerm` is $D(-i\omega)$. The definition of [`HasBoundaryIntegral`](lean/O4/Bethe/Exterior.lean) includes integrability and the factor $2\pi$. For every $B>0$ and solution of (1.1), the [physical report](lean/audit/Physical.txt) gives the two absolutely convergent projections below.
+One real weighted basis $p$ and one family $S_n=\mathcal S_+F_n$ work simultaneously. We write $S_n$ for the witness `s n` to distinguish it from the positive residue $s_\ell$ of (2.3). Each $S_n$ is an upper sum of the corresponding formal sector and is real analytic throughout $0<v<(2\log 2)^{-1}$. For every $B>0$ a density $\chi$ solves (1.1). With $v=(2B+2\log 2)^{-1}$ and $\nu=e^{-2B}$, the target includes both
 
 $$
-\int_{\mathbb{R}}\frac{D(-i\omega)}{\kappa-i\omega}\,\frac{d\omega}{2\pi}=U(\kappa),
-\qquad
-\int_{\mathbb{R}}\frac{D(-i\omega)}{1+i\omega}\,\frac{d\omega}{2\pi}
-=\frac{\widehat{E}(B)-1}{2}.
+\sum_{n\ge0}\nu^{2n}|S_n(v)|<\infty,\qquad
+\widehat E(B)=-2i\nu+\sum_{n\ge0}\nu^{2n}S_n(v).
 $$
 
-The first identity, `physical_cauchy`, holds throughout $\operatorname{Re}\kappa>0$, including the regularized value at $1$. Only `physical_equation`, which restores the pole, excludes $1$. The second identity is `physical_observable`. At $\omega=0$, `normalizedDensity_split` handles the point separately. The cancellation in `scaledExterior_zero` and the decay of `regularQ` justify the boundary trace. The singular factor itself is never inverted at zero frequency in the paper.
+The equality is in $\mathbb C$. The finite composition sum is inside the norm. [`physicalSector_upper`](lean/Solution.lean#L60) gives explicit witnesses. [`physicalSector_energy`](lean/Solution.lean#L64) gives the two conclusions for **any** solution of (1.1). Existence and uniqueness of that solution and of the weighted basis are proved separately.
 
-* `physical_boundary_data` 给出 $U,Y$ 的右半平面 Hardy 代表和能量矩。`normalizedDensity_split` 在 $\omega=0$ 时单独处理零频等式。`scaledExterior_zero` 与 `regularQ_decay` 控制边界极限，论文未在零频对奇异因子求逆。
-* `physical_cauchy` 的第一式在 $\operatorname{Re}\kappa>0$ 成立，包括 $\kappa=1$ 的正则值。`physical_equation` 恢复源极点后还要求 $\kappa\ne1$。
-* `physical_observable` 给出第二式。两条投影均只从 $B>0$ 和原题密度出发。式 (6.7) 起还要独立证明轮廓变形和带留数方程，其中的 $-i\nu$ 属于半能量。
+先选定同一个实加权基与同一族上侧和 $S_n$，再量化所有 $B>0$。原题中的密度存在量词在 $B$ 之后。入口定理无额外假设，另一个定理对给定的任意题定密度都给出同一结论。取模在总阶固定、所有有限路径合并之后，体项在求和号之外。结论不涉及 $B=0$，也不要求先对全部单条路径的模求和。
 
-## Key distinction · 结论分层
+## From the manuscript to the proof · 正文与形式证明
 
-* **无附加前提的局部结论。** [题面定义](lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Definition.lean)中的实密度与加权基均有唯一性和存在性记录。每个固定扇区的导数型 Borel 芽在某个正半径内解析，且级数具有指定的和。半径可以依赖于扇区。虚轴相角圆盘界、上半平面闭子角内的核余项界及半平面倒数界有对应核验记录。由原始密度方程推出外源总积分 $-e^B/2$、零频抵消、Hardy 边值和独立能量的实频投影也已通过。
-* **有条件的已编译结论。** 切圆盘上的 Gevrey 界及共同实迹可推出原题的上侧和。自伴正下界可推出严格离散收缩。给定模式、修正项和传递估计，可得到按总阶的绝对收敛和压缩标量等式。必须分别检查这些引理的前提。
-* **本文的解析证明。** 由实际核得到上述前提的完整论证、全物理区间上的延拓、具体范数常数、绝对尾和界及从实频投影到上侧轮廓的完整重构，均不以整题的形式化完成为依据。
-* **整题验收。** 题面原型带有待填的证明，未作为解答引用或打包。整题未获 Comparator 接受。
-
-## Record · 证据
-
-The [module index](lean/audit/Build.tsv) separates module history from the saved declaration reports. A compiled implication keeps every hypothesis in its type. Only declarations in the six reports below carry the attached transitive-axiom evidence. The statements, including all hypotheses, can be read without a Lean installation.
-
-| Saved report | Number of declarations | Representative result |
-| --- | ---: | --- |
-| [Initial](lean/audit/Initial.txt) | 11 | Residues, bulk algebra and uniqueness of lateral sums |
-| [Object](lean/audit/Object.txt) | 17 | Independent objects, factorial estimates and conditional sector sums |
-| [Lateral](lean/audit/Lateral.txt) | 25 | Germ of each sector, Nevanlinna–Sokal, directional and operator criteria |
-| [Reduction](lean/audit/Reduction.txt) | 17 | Angle gluing, conditional reconstruction, projection and Fourier compatibility |
-| [Growth](lean/audit/Growth.txt) | 26 | Gamma estimates, rotated inverse criterion, exterior source and zero-frequency cancellation |
-| [Physical](lean/audit/Physical.txt) | 13 | Hardy boundary values and the actual Bethe projections, including the energy at label one |
-
-All 109 recorded declarations list only `propext`, `Classical.choice` and `Quot.sound`. Their full types are preserved. The [reproduction note](lean/README.md) explains the source snapshot and module history. No additional proof checking was performed to prepare the review copy.
-
-这 109 条不同声明的历史记录均只列出 `propext`、`Classical.choice`、`Quot.sound`。源码版本、模块与记录对应关系见[重现说明](lean/README.md)。整理审阅稿时没有另行运行 Lean。
-
-## Conditional reduction · 条件归约
-
-The conclusion of [`reconstruction_of_model`](lean/O4/Hankel/Projection.lean) has the quantifiers and equality of the challenge. Its four extra inputs are substantive. The independent paper uses a direct two-projection argument, so the correspondence below is mathematical, not a claim of a line-by-line formalization.
-
-[条件归约记录](lean/audit/Reduction.txt)中的结论保留了原题量词与复等式，但以下前提仍须在具体模型中实现。论文直接对独立解作两次投影，路线与抽象的压缩标量归约并非逐行对应。
-
-| Premise | Required data | Paper counterpart |
+| Paper | Mathematical identification · 数学对应 | Formal source and saved evidence |
 | --- | --- | --- |
-| `hg` | Edgewise `HasUpperGevrey`, including the common trace analytic along the entire physical interval | Lemmas 3.2, 3.3 and 4.3. 逐边余项、方向一致的芽及正轴延拓 |
-| `hv` | `Model.Valid`, including the isometry, reflection, orthogonality, mass, positive lower bound and weighted modes | §§2, 4. 符号、实部下界与模式的具体实现 |
-| `hm` | `Model.Matches` for the independent density with the correctly normalized energy | (6.1)–(6.9). 实频投影已证，仍需构造符合该抽象模型的半轴向量 |
-| `he` | Equality of the analytic edge family and `Model.edge` at the physical coupling | (4.7)–(4.10) and (6.7)–(6.12). 轮廓条目、端点修正及重合留数 |
+| [§1](tex/opening.tex), (1.1)–(1.2) | The even multiplier gives the cosine kernel. The equation holds almost everywhere in real $L^2[-B,B]$. 题定能量为 $2W_{1,1}$，归一化因子为 $16e^{-2B}/(2\pi)$。 | [Definition, lines 30–49](lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Definition.lean#L30), [`existsUnique_rapidityDensity`](lean/O4/Bethe/Density.lean#L114), [Object](lean/audit/Object.txt). |
+| (1.3)–(1.6), [Lemma 3.1](tex/local.tex) | BBV (57), (59) are solved at every degree with the $e^{-x/2}$ weight. 外标号 $1$ 编为 $0$，内标号 $-2\ell$ 编为 $\ell$。离散坐标 $j$ 对应 $\ell=j+1$。 | [`existsUnique_perturbativeBasis`](lean/O4/Carleman/Basis.lean#L85), [Entry](lean/O4/Carleman/Entry.lean), [sector and pathProduct](lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Definition.lean#L94). Each node contributes $+i s_\ell$ once, with the return edge and empty composition retained. |
+| [§2](tex/kernel.tex), (2.1)–(2.5) | The germ is $4^zR(z)$. The imaginary-axis phase, the positive even residues and the local expansion at $1$ determine the signs. 正偶极点与重合源点分开处理。 | [Factor](lean/O4/Gamma/Factor.lean), [Pole](lean/O4/Gamma/Pole.lean), [Phase](lean/O4/Gamma/Phase.lean), [Initial](lean/audit/Initial.txt), [Growth](lean/audit/Growth.txt). |
+| [§3](tex/local.tex), (3.1)–(3.6) | Dilation identifies every rotated scalar coefficient. Uniform factorial remainders hold on the relevant cones. 两个复尺度拼合切圆盘，交叠处用短正实段唯一确定。 | [Identification](lean/O4/Carleman/Identification.lean#L362), [Gevrey](lean/O4/Carleman/Gevrey.lean#L95), [Cone](lean/audit/Cone.txt), [Angle](lean/O4/Borel/Angle.lean#L196), [Upper](lean/O4/Borel/Upper.lean#L311), [Lateral](lean/audit/Lateral.txt). |
+| [§4](tex/operator.tex), (4.1)–(4.10) | Tilted Laplace maps connect the Cauchy equation with a Hankel operator. The real compression satisfies $I+X_B\ge(1-1/\sqrt2)I$. 核、源与读出对应于同一组实频数据。 | [Tilted](lean/O4/Sector/Tilted.lean), [Ray](lean/audit/Ray.txt), [`X_gap`](lean/O4/Hankel/Gap.lean#L171), [Gap](lean/audit/Gap.txt), [`Hankel.represents`](lean/O4/Hankel/Representation.lean#L105). |
+| (4.11)–(4.12), [§5](tex/sector.tex) | A dissipative identity gives strict contraction at each $B$. Weighted response estimates justify summation by total degree. 每个 $B$ 有大于一的可用加权半径，足以证明逐扇区绝对收敛。 | [Dissipative](lean/O4/Sector/Dissipative.lean#L88), [`TransferBound.exists_margin`](lean/O4/Sector/Bound.lean#L105), [Energy](lean/O4/Sector/Energy.lean#L110), [Reconstruction](lean/O4/Sector/Reconstruction.lean#L150), [`fixed_reconstruction`](lean/O4/Sector/Physical.lean#L308). |
+| [§6](tex/physical.tex), (6.1)–(6.6) | Integration cancels the exterior constant at zero before any division at nonzero frequency. The two Hardy projections recover the regular part and the energy. 先确定独立密度，再作两次投影。 | [Exterior](lean/O4/Bethe/Exterior.lean#L289), [Physical](lean/O4/Bethe/Physical.lean), [Boundary](lean/O4/Bethe/Boundary.lean#L80), [Physical report](lean/audit/Physical.txt). |
+| (6.7)–(6.12), [§7](tex/scope.tex), (7.1) | The paper rotates the integral containing $Q$ and samples at $2\ell$. The formal proof compresses the Hardy traces first and evaluates three moment jumps. 两条证明在相同的能量和扇区和上会合。 | [Trace](lean/O4/Hardy/Trace.lean), [Match](lean/O4/Hankel/Match.lean#L25), [Frequency](lean/audit/Frequency.txt), [energy_identity](lean/O4/Hankel/Energy.lean#L33), [Gamma moments](lean/O4/Gamma/Hankel.lean#L206), [Jump](lean/audit/Jump.txt), [Final](lean/audit/Final.txt). |
+
+## Upper ray · 上侧射线
+
+[`IsUpperSum`](lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Definition.lean#L119) requires some $0<\delta\le\pi/2$ for each sector. Every $0<d<\delta$ uses an analytic branch along its whole ray and a possibly direction-dependent initial interval. The germ has coefficients $[v^{k+1}]F/k!$. The constant coefficient, the tangent $e^{id}$ and the limit of truncated integrals occur explicitly. The continuation in the coupling is a separate condition. [`HasConeExpansion.upper`](lean/O4/Borel/Angle.lean#L196) chooses $\pi/2$ for the edge criterion. [Finite products and sums](lean/O4/Borel/Upper.lean#L226) restrict to common domains. The target does not prescribe $\delta=\pi/2$.
+
+[`physicalEdge`](lean/Solution.lean#L33) 用物理轮廓 $\rho=1+i$ 计算整个物理开区间上的值。它与 Borel 积分的方向 $d$ 承担不同作用。对每个第一象限尺度，[初段匹配](lean/O4/Sector/Matching.lean#L122)把这些值与旋转加权方程接合。[实际条目的一致性](lean/O4/Sector/Physical.lean#L265)先于路径求和成立。边的切圆盘构造取 $\delta=\pi/2$，有限乘积与求和取公共区间。原题逐扇区只要求存在正角宽，未单列全部锐角的量词。
+
+## Physical projection and residue · 物理投影与留数
+
+In (6.2)–(6.6), `scaledExterior` is $F_{\rm ext}$, `normalizedDensity` is $Y$, `physicalQ` is $Q$ off $1$, and `regularQ` is $-U$ including the removable value. The [physical Cauchy and energy projections](lean/O4/Bethe/Boundary.lean#L92) are absolutely integrable and give
+
+$$
+\int_{\mathbb R}\frac{D(-i\omega)}{\kappa-i\omega}\,\frac{d\omega}{2\pi}=U(\kappa),\qquad
+\int_{\mathbb R}\frac{D(-i\omega)}{1+i\omega}\,\frac{d\omega}{2\pi}
+=\frac{\widehat E(B)-1}{2}.
+$$
+
+The first holds for $\operatorname{Re}\kappa>0$, including $\kappa=1$ after regularization. The [half-line representation](lean/O4/Hankel/Fourier.lean#L106) uses $\omega=2\pi\xi$ and the negative-sign transform of a zero extension. With the notation in (7.1), $X_B=\mathcal N^*J_B\mathcal N$. The projected energy is $1+2j_B-2\langle W_B,(I+X_B)^{-1}W_B\rangle$. This formula precedes any sector sum.
+
+式 (6.6) 两个投影分别取出 $U$ 和半能量减去 $1/2$。形式证明将 Hardy 边值转为半轴向量，通过式 (7.1) 的实频压缩独立确定能量。为与轮廓条目比较，取 $A>0$、$0<\phi<\pi/2$ 并对 $k=0,1,2$ 定义上侧矩
+
+$$
+M_k(A)=\frac1\pi\int_{C_\phi}\frac{e^{-Az}R(z)}{(1-z)^k}\,dz .
+$$
+
+[`gammaMomentIntegral_jump`](lean/O4/Gamma/Hankel.lean#L206) takes the lower integral minus the upper. Its sign convention yields
+
+$$
+\overline{M_k(A)}-M_k(A)=2i\left(
+\sum_{\ell\ge1}\frac{s_\ell e^{-2A\ell}}{(1-2\ell)^k}
+-\mathbf 1_{\{k=2\}}e^{-A}\right).
+$$
+
+For $k=0,1,2$ the real parts at $A=2B+t+u,2B+t,2B$ give the kernel of $X_B$, the vector $W_B$ and $j_B$, respectively. Put $d_\ell^{\rm pole}=r_\ell/(1-2\ell)$ with $r_\ell$ from (4.4), and let $d^{\rm pole}$ denote this vector. The [three upper entries](lean/O4/Sector/Physical.lean#L220) are
+
+$$
+X_B-iV_BV_B^*,\qquad
+W_B-iV_Bd^{\rm pole},\qquad
+j_B-i\lVert d^{\rm pole}\rVert^2+i\nu .
+$$
+
+The complex-linear output row sends $x$ to $\langle W_B,x\rangle-i\langle d^{\rm pole},V_B^*x\rangle$. Since the first slot is conjugate linear, inserting the complex source vector directly would reverse the sign of the imaginary coefficient. The $+i\nu$ in the upper scalar becomes the separate $-2i\nu$ upon recovering twice the physical diagonal.
+
+上式采用下侧减上侧的定向。源点只在 $k=2$ 时留下留数 $-e^{-A}$。因此上侧标量含 $+i\nu$，解回两倍物理对角量时体项为 $-2i\nu$。输出行对向量复线性，内积第一槽取共轭，不能直接把复源向量放进第一槽。这里的 $d^{\rm pole}$ 是实向量，与第 6 节含相位的节点权重 $d_\ell$ 分开记号。
+
+## Closing the reduction · 消去归约中的前提
+
+[`reconstruction_of_model`](lean/O4/Hankel/Projection.lean#L180) remains a conditional lemma. The [final proof](lean/Solution.lean#L112) supplies all four inputs, as can be checked in the [earlier reduction](lean/audit/Reduction.txt) and the [final report](lean/audit/Final.txt).
+
+| Premise | Concrete proof | Meaning · 含义 |
+| --- | --- | --- |
+| `hg` | [`physicalEdge_upper`](lean/Solution.lean#L53) | Every edge has the required analytic trace and Gevrey bounds. 逐边全阶余项和实轴延拓。 |
+| `hv` | [`physicalModel_valid`](lean/Solution.lean#L84) | The reflection, isometry, pole, gap and weighted columns have the required properties. 实频模型及离散列满足全部条件。 |
+| `hm` | [`physicalModel_matches`](lean/Solution.lean#L94) | The actual density supplies the trace and normalized energy. 由独立解得到投影及能量。 |
+| `he` | [`physicalModel_edge`](lean/Solution.lean#L99) | The physical ray array equals the corrected resolvent array. 所有内外标号均包含源和对角修正。 |
+
+## Further estimates · 正文中的加强
+
+The proof of [strict contraction](lean/O4/Sector/Dissipative.lean#L127) uses a bound depending on the gap and the column operator. The uniform lower bound for $I+X_B$ is formalized. The sharper comparison $V_BV_B^*\le I+X_B$, $\lVert V_B\rVert\le1$ and $\lVert T_B\rVert\le1/\sqrt2$ in (4.6), (4.11) are paper estimates. The choice of radius $e^{2B/5}$, the constant (5.7), Parseval bound (5.8), rate $4/5$, tail (1.9) and normal convergence on $B\ge B_0>0$ are further analytic conclusions. None is asserted as part of the accepted target.
+
+形式证明给出每个 $B>0$ 的严格收缩，并有统一正下界 $I+X_B\ge(1-1/\sqrt2)I$。论文另证更强的算子比较和显式截断误差。式 (6.4) 的对数型估计、直接旋转含 $Q$ 积分的式 (6.7) 及随后的取样推导也保留为正文证明。形式证明可用分数矩和 Hölder 界控制边值，再走式 (7.1) 的路线。原核验记录只对指定形式陈述作出判定。

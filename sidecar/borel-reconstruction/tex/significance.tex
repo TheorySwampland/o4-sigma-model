@@ -52,12 +52,12 @@
 \bi{首先，复尺度方程给出逐阶一致的阶乘余项界，因而将上侧积分与指定的形式系数联系起来。随后从独立的 $\chi_B$ 出发，利用全直线方程的总积分消去零频奇性。两次 Cauchy 投影分别给出求解方程和能量。源极点在前者中抵消，在后者中留下体项。最终两个构造满足同一个可逆方程，因而排除了额外的、在弱耦合处不可见的修正。}
 {First, uniform factorial remainder estimates for a complex scaling of the equation identify the upper integrals with the prescribed formal coefficients. Starting independently from $\chi_B$, integration of the whole-line equation cancels the zero-frequency singularity. Two Cauchy projections recover the equation for the unknown and the energy. The source pole cancels in the former and leaves the bulk term in the latter. Both constructions lead to the same invertible system, ruling out an extra correction invisible at weak coupling.}
 
-\bi{结论限于这个由 Bethe 方程定义的 $O(4)$ 可观测量，不包括 $B=0$、普遍的复苏原理或连续场论的构造。Lean 已覆盖两个定义方程的存在唯一性、逐扇区 Borel 芽、零频消去、Hardy 边值及实频投影，包括独立能量的投影公式。上侧轮廓重构与定量尾界由解析推导给出，完整定理尚未通过机器核验。}
-{The result is specific to this Bethe-defined $O(4)$ observable. It leaves out $B=0$, a universal resurgence principle and construction of the continuum theory. Lean proofs cover existence and uniqueness for both defining equations, the Borel germ of each sector, zero-frequency cancellation, Hardy boundary values and the real-frequency projections, including the energy formula. Reconstruction on the upper contour and the tail bound rely on the analytic proof. The full theorem has not been machine verified.}
+\bi{随附的 Lean 证明解决了 Atlas 问题 62 \cite{Atlas}。对所有 $B>0$，同一族上侧和给出上述绝对收敛的复等式。Comparator 在 macOS 上以无沙箱方式读取预先导出的题面和解答，声明、公理及默认内核检查均通过。该次比较跳过依赖解析、构建和导出。显式尾界由论文另证。结论限于这个 Bethe 能量，不涉及 $B=0$、一般的复苏原理或连续场论的构造。}
+{The accompanying Lean proof settles Atlas Problem 62 \cite{Atlas}. One family of upper sums gives the absolutely convergent complex identity above for all $B>0$. Comparator accepted separate precomputed exports of the problem and solution on macOS without sandboxing. The statement, axiom and default kernel checks passed. The run skipped dependency resolution, builds and exports. The paper proves the explicit tail bound separately. The result concerns this Bethe energy and leaves out $B=0$, general resurgence principles and construction of the continuum theory.}
 
 \begingroup
 \small
-\begin{thebibliography}{3}
+\begin{thebibliography}{4}
 \setlength{\itemsep}{1pt}
 \bibitem{early}
 Z.~Bajnok, J.~Balog and I.~Vona.
@@ -71,5 +71,6 @@ Z.~Bajnok, J.~Balog and I.~Vona.
 M.~Mariño, R.~Miravitllas and T.~Reis.
 \href{https://arxiv.org/abs/2302.08363v3}{On the structure of trans-series in quantum field theory}.
 \emph{SIGMA} \textbf{21} (2025), 065.
+\input{atlas}
 \end{thebibliography}
 \endgroup
