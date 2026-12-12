@@ -8,7 +8,7 @@
 * [原稿](../../research/o4-exact-borel-reconstruction/output/result.md) 与四份推导取自 `36972121b95caf69be0a5feaf1433a4e03422618`。本次核稿时原单元无后续内容差异。BBV 2025 第二版的所用 TeX 文件 SHA-256 为 `f4c3ee303ec0d827598bea6fb55d86c8bc6eb2be32dcc327f626f9437f3069c5`。查重、文献与版本歧义见 [SOURCE](SOURCE.md)。
 * 补充推导取自 `0ddd86e08ecb575aa6f2bcdeac0f9b4c3752d7f2` 的[桥接补证](../../research/o4-exact-borel-reconstruction-lean/work/BRIDGE.md)、[物理投影](../../research/o4-exact-borel-reconstruction-lean/draft/Bethe/Physical.md)与[象限估计](../../research/o4-exact-borel-reconstruction-lean/draft/Carleman/Quadrant.md)。这些材料的使用限于数学推导，正式编译证据单列。相对链接指向继续更新的工作区，历史引用以上述提交为准。
 * 对照的审查资料为 `lean/screen/core.md` 与 `lean/review/solved-core.md`，所读快照的 SHA-256 依次为 `26993b3641703bd6aff098ac52660c9614a0c9f4f9096f94b3447262ee709e9d`、`4e294e44297693d965a1b7e2864eeafcb7004c1fed7e72219a60580c73c83334`。题面及局部形式化版本见 [Lean 说明](lean/README.md) 和 [MAP](MAP.md)。
-* 形式化保存 `8057b12851df35bc9a2c39182f5a1775953947f2` 的源码，原始 output 树对象为 `58feaf1edd5744b7e9d7c93d68f738003c29c993`。只选定义、库、审查脚本、配置、许可和既有核验文本。四批声明记录锁在 `efa0504cc6b4a9f51c21d0d67f09e48f6077e7cd`。源码快照比声明记录多出三个 Gamma 模块和一个上游模块的单独构建记录。两个层次已分别列入映射表。此前的 Plancherel 源码差异在这份声明记录前已恢复并复核。
+* 形式化封存版本为 `a6a191fe0034e4514b99a17aaab7c48f31a65b01`，原始 output 树对象为 `3ad77b6edc34727bfe213816cdae6a231027be20`。只选定义、库、审查脚本、配置、许可和既有核验文本。先前 `efa0504` 记录的 70 条声明包括保留四项物理前提的条件归约。新增 Growth 记录的 26 条包括实际密度给出外源积分和零频消去。此前的 Plancherel 源码差异已恢复并复核。本版区分 73 个模块的增量编译记录与 96 个指定声明的公理表，不推断整题已验。
 
 ## 论文增量
 
@@ -34,4 +34,4 @@ TEX_LOCK="$(cd ../../../../research-discussion/zoo/resource && pwd)/tex.lock" sh
 
 匿名包以 `manifest.sha256` 正列的文件和清单自身为唯一内容，不包含本说明、构建缓存或本地工作区状态。核对命令为 `shasum -a 256 -c manifest.sha256`。在原件未改动时执行 `uv run --no-project python -B archive.py` 即可重建 `output/borel-reconstruction.zip`。更新稿件后，先核对本清单所列相对路径，再重新计算变更文件的摘要。
 
-本版压缩包共 112 项，SHA-256 为 `78f1a07c1802c674bc6fdbd8af437f6f886d4f7384c66669b920b6bacf119148`。将归档解出后逐项校验 111 个文件及清单，再从独立副本按脚本生成相同字节的压缩包。引用核对后，论文的 15 个不同网址和说明的 3 个不同网址均无私有题面入口。
+本版压缩包共 117 项，SHA-256 为 `73d8544e9d9adbf69b358595ac14e215caac34c0b443f1c7dfea55ebbb4c8b34`。将归档解出后逐项校验 116 个文件及清单，再从独立副本按脚本生成相同字节的压缩包。引用核对后，论文的 15 个不同网址和说明的 3 个不同网址均无私有题面入口。
