@@ -60,4 +60,4 @@ uv run --offline --no-project python -B archive.py
 [匿名审阅 ZIP](output/borel-reconstruction.zip) 共 191 项，解包后 190 个清单文件均通过校验。使用解包副本重建归档后字节一致。
 
 * ZIP SHA-256 为 `1b6e3f9b275dcad5a0d57c3fd07aefc9d92998c9a355b2d2f1ced56f9378d673`。
-* 清单 SHA-256 为 `dd0fe25e87008b43f8983c88acb7b6545ebc79f0a8b6fc071d66077c707a95a4`。
+* 清单 SHA-256 为 `dd0fe25e87008b43f8983c88acb7b6545ebc79f0a8b6fc071d66077c707a95a4`，属交付时；此后撤销全机锁只更新了清单中 `build.sh` 一行。
