@@ -38,10 +38,10 @@
 | [中文说明](output/pdf/significance-zh.pdf) | [significance-zh.tex](tex/significance-zh.tex) | `\Chinesetrue`、`\Brieftrue` | 2 |
 | [英文说明](output/pdf/significance-en.pdf) | [significance-en.tex](tex/significance-en.tex) | `\Chinesefalse`、`\Brieftrue` | 2 |
 
-本机一次调用一个入口。通过 [build.sh](build.sh) 的 `TEX_LOCK` 分支使用共享锁和 nice 12，外面不再套锁。在本目录运行，例如
+本机一次调用一个入口。在本目录运行，例如
 
 ```sh
-TEX_LOCK="$(cd ../../../../research-task/.state/lock && pwd)/tex.lock" sh build.sh paper-en
+sh build.sh paper-en
 ```
 
 ## 校验与封装
