@@ -2,7 +2,7 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #62](62-o4-exact-borel-reconstruction.md) | [theoretical-physics-research-atlas](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/62-o4-exact-borel-reconstruction.md)，提交 `c239c9d` | 本次研究目标的依据 |
+| [Physics Atlas #62](62-o4-exact-borel-reconstruction.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/62-o4-exact-borel-reconstruction.md)，提交 `c239c9d` | 本次研究目标的依据 |
 | [*The complete trans-series for conserved charges in integrable field theories*](arxiv-2501.16435v2/README.md) | [arXiv:2501.16435v2](https://arxiv.org/abs/2501.16435v2) | 参考；题面约定所依据的完整 trans-series |
 | [*Analytic resurgence in the O(4) model*](arxiv-2111.15390v1/README.md) | [arXiv:2111.15390v1](https://arxiv.org/abs/2111.15390v1) | 参考；O(4) 的解析 resurgence 基线；题面未标版本，此为获取时的最新版 |
 | [*On the Structure of Trans-Series in Quantum Field Theory*](arxiv-2302.08363v3/README.md) | [arXiv:2302.08363v3](https://arxiv.org/abs/2302.08363v3) | 参考；收敛性讨论 |
